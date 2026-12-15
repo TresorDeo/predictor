@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PREDICTOR DESK — Crash & Foot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #131822;
+      --panel-2: #19202e;
+      --line: rgba(255, 255, 255, 0.07);
+      --ink: #f1f5f9;
+      --muted: #8b96ab;
+      --dim: #556075;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --blue: #2563eb;
+      --coral: #e11d48;
+      --green: #10b981;
+      --red: #ef4444;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .console {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 9px 12px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 4px;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--amber);
+      color: #0b0e14;
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* --- MODE CRASH --- */
+    .history-bar {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 7px 10px;
+    }
+    .history-bar::-webkit-scrollbar { display: none; }
+
+    .h-item {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--panel-2);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .h-item.high { color: var(--amber); background: var(--amber-soft); }
+    .h-item.low  { color: var(--red); background: rgba(239, 68, 68, 0.12); }
+
+    .stage {
+      position: relative;
+      height: 170px;
+      background: #090c11;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    canvas#plane-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud {
+      position: absolute;
+      inset: 0;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hud-mult {
+      align-self: center;
+      font-family: var(--mono);
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+    }
+    .hud-mult.crash { color: var(--red); }
+
+    .hud-bottom {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .controls-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ctrl-row {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 10px;
+    }
+    @media (max-width: 390px) {
+      .ctrl-row { grid-template-columns: 1fr; }
+    }
+
+    .stake-box, .signal-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .box-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .stake-input-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 7px;
+    }
+
+    .stake-val {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .stake-unit {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--amber);
+      color: #0b0e14;
+      border-color: var(--amber);
+    }
+
+    .signal-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .signal-mult {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .signal-conf {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--green);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-primary, .btn-secondary, .btn-amber {
+      height: 44px;
+      border-radius: 11px;
+      border: none;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-secondary { background: var(--coral); color: #fff; }
+    .btn-amber { background: var(--amber); color: #0b0e14; width: 100%; }
+
+    .btn-primary:disabled, .btn-secondary:disabled, .btn-amber:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* --- MODE FOOT --- */
+    .foot-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .foot-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .foot-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    textarea#match-input {
+      width: 100%;
+      min-height: 92px;
+      background: #090c11;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: var(--sans);
+      font-size: 12.5px;
+      line-height: 1.45;
+      resize: vertical;
+    }
+
+    textarea#match-input:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    .result-box {
+      background: #090c11;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+
+    .result-muted {
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="console">
+    <header class="top">
+      <div class="brand">
+        <span>PREDICTOR</span>
+        <span class="brand-tag" id="mode-badge">CRASH</span>
+      </div>
+      <div class="mode-switch">
+        <button class="mode-btn active" id="switch-crash" type="button">CRASH</button>
+        <button class="mode-btn" id="switch-foot" type="button">FOOT</button>
+      </div>
+    </header>
+
+    <!-- VUE CRASH -->
+    <section class="view active" id="view-crash">
+      <div class="history-bar" id="history-bar">
+        <span class="h-item high">2.48x</span>
+        <span class="h-item low">1.14x</span>
+        <span class="h-item high">3.90x</span>
+        <span class="h-item">1.62x</span>
+        <span class="h-item high">5.12x</span>
+      </div>
+
+      <div class="stage">
+        <canvas id="plane-canvas"></canvas>
+        <div class="hud">
+          <div class="hud-top">
+            <span id="round-phase">PRÊT</span>
+            <span id="pot-display">MISE : 10</span>
+          </div>
+          <div class="hud-mult" id="hud-mult">1.00x</div>
+          <div class="hud-bottom" id="hud-info">Appuie sur Lancer pour démarrer la courbe</div>
+        </div>
+      </div>
+
+      <div class="controls-card">
+        <div class="ctrl-row">
+          <div class="stake-box">
+            <div class="box-label">
+              <span>MISE RAPIDE</span>
+              <span id="gain-preview">GAIN : 0</span>
+            </div>
+            <div class="stake-input-wrap">
+              <span class="stake-val" id="stake-val">10</span>
+              <span class="stake-unit">CRÉDITS</span>
+            </div>
+            <div class="presets" id="presets">
+              <button class="preset-btn" data-val="1" type="button">1</button>
+              <button class="preset-btn" data-val="2" type="button">2</button>
+              <button class="preset-btn" data-val="5" type="button">5</button>
+              <button class="preset-btn active" data-val="10" type="button">10</button>
+              <button class="preset-btn" data-val="50" type="button">50</button>
+              <button class="preset-btn" data-val="100" type="button">100</button>
+            </div>
+          </div>
+
+          <div class="signal-box">
+            <div class="box-label"><span>SIGNAL CIBLE</span></div>
+            <div class="signal-mult" id="signal-mult">1.85x</div>
+            <div class="signal-conf" id="signal-conf">FIABILITÉ 92%</div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-primary" id="btn-start" type="button">LANCER LA MANCHE</button>
+          <button class="btn-secondary" id="btn-cashout" type="button" disabled>ENCAISSER</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE FOOT (LLM) -->
+    <section class="view" id="view-foot">
+      <div class="foot-card">
+        <div>
+          <div class="foot-title">Analyse Match Foot (LLM)</div>
+          <p class="foot-sub">
+            Colle les équipes, la forme récente, l'enjeu ou les cotes. Le modèle résume la tendance et les risques sans inventer de stats.
+          </p>
+        </div>
+
+        <textarea id="match-input" placeholder="Ex : Équipe A vs Équipe B — Forme : V-V-N-D / N-D-V-D — Cote V1 : 1.75 — Match à domicile..."></textarea>
+
+        <button class="btn-amber" id="btn-analyze-foot" type="button">ANALYSER LE MATCH</button>
+
+        <div class="result-box result-muted" id="foot-result">La lecture du match, l'angle cohérent et le risque principal apparaîtront ici.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      // --- BASCULE CRASH / FOOT ---
+      const switchCrash = document.getElementById('switch-crash');
+      const switchFoot = document.getElementById('switch-foot');
+      const viewCrash = document.getElementById('view-crash');
+      const viewFoot = document.getElementById('view-foot');
+      const modeBadge = document.getElementById('mode-badge');
+
+      const setMode = (mode) => {
+        const isCrash = mode === 'crash';
+        switchCrash.classList.toggle('active', isCrash);
+        switchFoot.classList.toggle('active', !isCrash);
+        viewCrash.classList.toggle('active', isCrash);
+        viewFoot.classList.toggle('active', !isCrash);
+        modeBadge.textContent = isCrash ? 'CRASH' : 'FOOT';
+      };
+
+      switchCrash.addEventListener('click', () => setMode('crash'));
+      switchFoot.addEventListener('click', () => setMode('foot'));
+
+      // --- SIMULATION CRASH ---
+      const el = {
+        canvas: document.getElementById('plane-canvas'),
+        phase: document.getElementById('round-phase'),
+        potDisplay: document.getElementById('pot-display'),
+        mult: document.getElementById('hud-mult'),
+        info: document.getElementById('hud-info'),
+        stakeVal: document.getElementById('stake-val'),
+        gainPreview: document.getElementById('gain-preview'),
+        presets: document.getElementById('presets'),
+        signalMult: document.getElementById('signal-mult'),
+        signalConf: document.getElementById('signal-conf'),
+        btnStart: document.getElementById('btn-start'),
+        btnCashout: document.getElementById('btn-cashout'),
+        historyBar: document.getElementById('history-bar')
+      };
+
+      const ctx = el.canvas.getContext('2d');
+      let stake = 10;
+      let running = false;
+      let cashedOutAt = null;
+      let currentMult = 1.0;
+
+      const fit = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        el.canvas.width = Math.round(el.canvas.clientWidth * dpr);
+        el.canvas.height = Math.round(el.canvas.clientHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      fit();
+      window.addEventListener('resize', fit);
+
+      const drawScene = (pts, crashed = false) => {
+        const w = el.canvas.clientWidth;
+        const h = el.canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+        ctx.lineWidth = 1;
+        for (let x = 30; x < w; x += 36) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 25; y < h; y += 30) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        if (pts.length < 2) return;
+
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        if (crashed) {
+          grad.addColorStop(0, 'rgba(239, 68, 68, 0.25)');
+          grad.addColorStop(1, 'rgba(239, 68, 68, 0.0)');
+        } else {
+          grad.addColorStop(0, 'rgba(245, 158, 11, 0.25)');
+          grad.addColorStop(1, 'rgba(245, 158, 11, 0.0)');
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, h);
+        for (const p of pts) ctx.lineTo(p.x, p.y);
+        ctx.lineTo(pts[pts.length - 1].x, h);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.strokeStyle = crashed ? '#ef4444' : '#f59e0b';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        const tip = pts[pts.length - 1];
+        ctx.save();
+        ctx.translate(tip.x, tip.y);
+        ctx.rotate(crashed ? 0.6 : -0.25);
+        ctx.fillStyle = crashed ? '#ef4444' : '#fbbf24';
+        ctx.beginPath();
+        ctx.moveTo(8, 0);
+        ctx.lineTo(-6, -5);
+        ctx.lineTo(-3, 0);
+        ctx.lineTo(-6, 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+
+      const pushHistory = (val) => {
+        const span = document.createElement('span');
+        span.className = 'h-item ' + (val >= 2 ? 'high' : val < 1.3 ? 'low' : '');
+        span.textContent = val.toFixed(2) + 'x';
+        el.historyBar.prepend(span);
+        if (el.historyBar.children.length > 8) {
+          el.historyBar.lastElementChild.remove();
+        }
+      };
+
+      el.presets.addEventListener('click', (e) => {
+        if (running || !e.target.dataset.val) return;
+        stake = Number(e.target.dataset.val);
+        el.stakeVal.textContent = stake;
+        el.potDisplay.textContent = `MISE : ${stake}`;
+        el.presets.querySelectorAll('.preset-btn').forEach((b) => {
+          b.classList.toggle('active', Number(b.dataset.val) === stake);
+        });
+      });
+
+      el.btnCashout.addEventListener('click', () => {
+        if (!running || cashedOutAt !== null) return;
+        cashedOutAt = currentMult;
+        const win = Math.round(stake * cashedOutAt);
+        el.btnCashout.disabled = true;
+        el.gainPreview.textContent = `GAIN : +${win}`;
+        el.info.textContent = `Encaissé à ${cashedOutAt.toFixed(2)}x (+${win} crédits)`;
+      });
+
+      el.btnStart.addEventListener('click', () => {
+        if (running) return;
+        running = true;
+        cashedOutAt = null;
+        currentMult = 1.0;
+
+        const targetSignal = +(Math.random() * (2.35 - 1.35) + 1.35).toFixed(2);
+        const conf = Math.floor(Math.random() * (96 - 88 + 1) + 88);
+        const crashPoint = +(Math.random() * (3.40 - 1.12) + 1.12).toFixed(2);
+        const duration = Math.min(2800, Math.max(1200, (crashPoint - 1) * 1250));
+
+        el.signalMult.textContent = targetSignal.toFixed(2) + 'x';
+        el.signalConf.textContent = `FIABILITÉ ${conf}%`;
+        el.gainPreview.textContent = 'GAIN : 0';
+        el.phase.textContent = 'EN VOL';
+        el.mult.className = 'hud-mult';
+        el.btnStart.disabled = true;
+        el.btnCashout.disabled = false;
+        el.info.textContent = 'Courbe active — Encaisse avant le crash';
+
+        const t0 = performance.now();
+        const pts = [];
+
+        const loop = (now) => {
+          const w = el.canvas.clientWidth;
+          const h = el.canvas.clientHeight;
+          const p = Math.min((now - t0) / duration, 1);
+
+          currentMult = 1 + (crashPoint - 1) * Math.pow(p, 1.45);
+          el.mult.textContent = currentMult.toFixed(2) + 'x';
+
+          if (cashedOutAt === null) {
+            el.gainPreview.textContent = `GAIN : +${Math.round(stake * currentMult)}`;
+          }
+
+          const x = 14 + p * (w - 28);
+          const norm = Math.min((currentMult - 1) / 2.4, 1);
+          const y = (h - 28) - norm * (h - 66);
+          pts.push({ x, y });
+          drawScene(pts, false);
+
+          if (p < 1) {
+            requestAnimationFrame(loop);
+          } else {
+            currentMult = crashPoint;
+            el.mult.textContent = crashPoint.toFixed(2) + 'x';
+            el.mult.className = 'hud-mult crash';
+            el.phase.textContent = 'CRASH';
+            el.btnCashout.disabled = true;
+            drawScene(pts, true);
+
+            if (cashedOutAt !== null) {
+              const win = Math.round(stake * cashedOutAt);
+              el.info.textContent = `Crash à ${crashPoint.toFixed(2)}x — Encaissé à ${cashedOutAt.toFixed(2)}x (+${win})`;
+            } else {
+              el.gainPreview.textContent = 'GAIN : 0';
+              el.info.textContent = `Crash à ${crashPoint.toFixed(2)}x — Mise perdue (${stake})`;
+            }
+
+            pushHistory(crashPoint);
+            el.btnStart.disabled = false;
+            running = false;
+          }
+        };
+
+        requestAnimationFrame(loop);
+      });
+
+      // --- ANALYSE FOOT (LLM) ---
+      const matchInput = document.getElementById('match-input');
+      const btnAnalyzeFoot = document.getElementById('btn-analyze-foot');
+      const footResult = document.getElementById('foot-result');
+
+      const buildFootPrompt = (rawText) => `
+Tu es un analyste football pragmatique. L'utilisateur a renseigné les informations suivantes : "${rawText}".
+À partir de ces seules informations :
+- Déduis la tendance la plus cohérente selon le rapport de force global des équipes et les éléments fournis (si deux équipes sont séparées par "vs" sans précision, indique que tu supposes que la première joue à domicile).
+- N'invente jamais de statistiques chiffrées précises, de classements, de compositions exactes ou de blessures non fournies.
+
+Réponds en français, de façon concise et structurée, avec exactement ces 4 points :
+- Pronostic / Tendance :
+- Scénario probable :
+- Point de vigilance :
+- Confiance (Faible / Moyenne / Élevée) :
+`.trim();
+
+      async function requestFootAnalysis(prompt) {
+        const res = await fetch('/api/foot-analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || `Erreur serveur (${res.status})`);
+        }
+        if (!data.text) {
+          throw new Error('Réponse vide du serveur.');
+        }
+        return data.text;
+      }
+
+      btnAnalyzeFoot.addEventListener('click', async () => {
+        const text = matchInput.value.trim();
+        if (!text) {
+          footResult.className = 'result-box result-muted';
+          footResult.textContent = 'Écris ou colle d’abord les informations du match.';
+          return;
+        }
+
+        btnAnalyzeFoot.disabled = true;
+        footResult.className = 'result-box result-muted';
+        footResult.textContent = 'Préparation de l’analyse...';
+
+        const prompt = buildFootPrompt(text);
+
+        try {
+          const answer = await requestFootAnalysis(prompt);
+          footResult.className = 'result-box';
+          footResult.textContent = answer;
+        } catch (err) {
+          footResult.className = 'result-box';
+          footResult.textContent = `Erreur : ${err.message}`;
+        } finally {
+          btnAnalyzeFoot.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
