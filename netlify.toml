@@ -1,0 +1,8 @@
+[build]
+publish = "public"
+functions = "netlify/functions"
+
+[[redirects]]
+from = "/api/foot-analyze"
+to = "/.netlify/functions/foot-analyze"
+status = 200
