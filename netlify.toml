@@ -1,8 +1,11 @@
 [build]
-publish = "public"
-functions = "netlify/functions"
+  publish = "public"
+  functions = "netlify/functions"
+
+  [build.environment]
+    SECRETS_SCAN_OMIT_KEYS = "GEMINI_MODEL"
 
 [[redirects]]
-from = "/api/foot-analyze"
-to = "/.netlify/functions/foot-analyze"
-status = 200
+  from = "/api/foot-analyze"
+  to = "/.netlify/functions/foot-analyze"
+  status = 200
