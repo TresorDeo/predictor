@@ -678,14 +678,18 @@
       const btnAnalyzeFoot = document.getElementById('btn-analyze-foot');
       const footResult = document.getElementById('foot-result');
 
-      const buildFootPrompt = (rawText) => `
+     const buildFootPrompt = (rawText) => `
 Tu es un analyste football pragmatique. L'utilisateur a renseigné les informations suivantes : "${rawText}".
-À partir de ces seules informations :
-- Déduis la tendance la plus cohérente selon le rapport de force global des équipes et les éléments fournis (si deux équipes sont séparées par "vs" sans précision, indique que tu supposes que la première joue à domicile).
-- N'invente jamais de statistiques chiffrées précises, de classements, de compositions exactes ou de blessures non fournies.
+Règles strictes :
+- Si deux équipes sont séparées par "vs" sans précision, indique que tu supposes que la première joue à domicile.
+- N'invente jamais de faits réels non fournis (classements officiels, blessures confirmées, compositions exactes, résultats passés réels).
+- Les scores et statistiques ci-dessous doivent être explicitement présentés comme des estimations / projections indicatives déduites des informations fournies (et des probabilités cohérentes dont la somme vaut 100 %), jamais comme des données officielles.
 
-Réponds en français, de façon concise et structurée, avec exactement ces 4 points :
+Réponds en français, de façon concise et structurée, avec exactement ces blocs :
 - Pronostic / Tendance :
+- Score probable (estimation) :
+- Probabilités estimées (1 / N / 2, total 100 %) :
+- Stats probables (fourchettes estimées : xG indicatif, tirs cadrés, possession, BTTS / Over 2.5) :
 - Scénario probable :
 - Point de vigilance :
 - Confiance (Faible / Moyenne / Élevée) :
