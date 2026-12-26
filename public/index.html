@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>PREDICTOR DESK — Crash & Foot</title>
+  <title>COURT & PITCH — Crash & Foot Desk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #080a0f;
-      --panel: #101520;
-      --panel-2: #161d2c;
-      --surface-glow: radial-gradient(620px 240px at 50% -10%, rgba(245, 158, 11, 0.12), transparent 70%);
-      --line: rgba(255, 255, 255, 0.08);
-      --line-strong: rgba(255, 255, 255, 0.14);
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --dim: #556075;
-      --amber: #f59e0b;
-      --amber-bright: #fbbf24;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --blue: #2563eb;
-      --coral: #e11d48;
-      --green: #10b981;
-      --red: #ef4444;
+      --bg: #f3f1ec;
+      --surface: #ffffff;
+      --surface-2: #eae6de;
+      --ink: #111317;
+      --muted: #5c6370;
+      --line: rgba(17, 19, 23, 0.1);
+      --line-strong: rgba(17, 19, 23, 0.18);
+      --court: #ff5a1f;
+      --court-dark: #d9430f;
+      --court-soft: rgba(255, 90, 31, 0.12);
+      --dark-card: #12151c;
+      --dark-card-2: #1b202b;
+      --green: #0f9d58;
+      --red: #d93025;
+      --blue: #1d4ed8;
+      --display: 'Barlow Condensed', system-ui, sans-serif;
       --sans: 'Inter', system-ui, -apple-system, sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, monospace;
     }
@@ -37,75 +37,69 @@
     }
 
     body {
-      background: var(--surface-glow), var(--bg);
+      background: var(--bg);
       color: var(--ink);
       font-family: var(--sans);
       min-height: 100dvh;
       display: flex;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
     }
 
     .console {
       width: 100%;
-      max-width: 450px;
+      max-width: 460px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     @media (min-width: 768px) {
-      body { padding: 28px 18px; }
-      .console { max-width: 640px; gap: 16px; }
+      body { padding: 32px 20px; }
+      .console { max-width: 760px; gap: 18px; }
     }
 
-    /* --- TOP BAR --- */
+    /* --- TOP NAV (STYLE STORE / EDITORIAL) --- */
     .top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(16, 21, 32, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--line-strong);
-      border-radius: 18px;
-      padding: 11px 15px;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 10px 8px 18px;
+      box-shadow: 0 10px 30px rgba(17, 19, 23, 0.05);
     }
 
     .brand {
-      font-weight: 900;
-      font-size: 14px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
 
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--amber);
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.7);
-    }
-
-    .brand-tag {
+    .brand-pill {
       font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--amber);
-      background: var(--amber-soft);
-      border: 1px solid rgba(245, 158, 11, 0.25);
-      padding: 3px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--court-dark);
+      background: var(--court-soft);
+      padding: 4px 9px;
       border-radius: 999px;
     }
 
     .mode-switch {
       display: flex;
-      gap: 4px;
-      background: var(--bg);
+      gap: 3px;
+      background: var(--surface-2);
       padding: 3px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
+      border-radius: 999px;
     }
 
     .mode-btn {
@@ -114,38 +108,35 @@
       color: var(--muted);
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 8px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: all 0.15s ease;
     }
 
     .mode-btn.active {
-      background: var(--amber);
-      color: #080a0f;
+      background: var(--ink);
+      color: #fff;
     }
 
     .view {
       display: none;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
+    .view.active { display: flex; }
 
-    .view.active {
-      display: flex;
-    }
-
-    /* --- MODE CRASH --- */
+    /* --- MODE CRASH (DARK CONTRAST MODULE) --- */
     .history-bar {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 8px 11px;
+      border-radius: 999px;
+      padding: 8px 12px;
     }
     .history-bar::-webkit-scrollbar { display: none; }
 
@@ -155,148 +146,119 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--panel-2);
+      background: var(--surface-2);
       color: var(--muted);
       white-space: nowrap;
     }
-    .h-item.high { color: var(--amber); background: var(--amber-soft); }
-    .h-item.low  { color: var(--red); background: rgba(239, 68, 68, 0.14); }
+    .h-item.high { color: var(--court-dark); background: var(--court-soft); }
+    .h-item.low  { color: var(--red); background: rgba(217, 48, 37, 0.12); }
 
     .stage {
       position: relative;
-      height: 190px;
-      background: #07090e;
-      border: 1px solid var(--line-strong);
-      border-radius: 20px;
+      height: 205px;
+      background: var(--dark-card);
+      border-radius: 28px;
       overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    canvas#plane-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    canvas#plane-canvas { width: 100%; height: 100%; display: block; }
 
     .hud {
       position: absolute;
       inset: 0;
-      padding: 13px 16px;
+      padding: 14px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       pointer-events: none;
+      color: #fff;
     }
 
-    .hud-top {
+    .hud-top, .hud-bottom {
       display: flex;
       justify-content: space-between;
       font-family: var(--mono);
       font-size: 11px;
-      letter-spacing: 0.06em;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.72);
     }
+    .hud-bottom { justify-content: center; }
 
     .hud-mult {
       align-self: center;
-      font-family: var(--mono);
-      font-size: 44px;
-      font-weight: 800;
-      letter-spacing: -1.5px;
-      color: var(--ink);
+      font-family: var(--display);
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: 0.02em;
       font-variant-numeric: tabular-nums;
-      text-shadow: 0 6px 22px rgba(0, 0, 0, 0.85);
     }
-    .hud-mult.crash { color: var(--red); }
-
-    .hud-bottom {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      text-align: center;
-    }
+    .hud-mult.crash { color: #ff6b6b; }
 
     .controls-card {
-      background: var(--panel);
+      background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 14px;
+      border-radius: 28px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
     }
 
     .ctrl-row {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 10px;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 12px;
     }
-    @media (max-width: 390px) {
-      .ctrl-row { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 440px) { .ctrl-row { grid-template-columns: 1fr; } }
 
     .stake-box, .signal-box {
       background: var(--bg);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 10px;
+      border-radius: 20px;
+      padding: 12px;
     }
 
     .box-label {
       font-family: var(--mono);
       font-size: 10px;
-      letter-spacing: 0.06em;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       color: var(--muted);
-      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
+      margin-bottom: 8px;
     }
 
     .stake-input-wrap {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 7px 11px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
-    .stake-val {
-      font-family: var(--mono);
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .stake-unit {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-    }
+    .stake-val { font-family: var(--display); font-size: 32px; font-weight: 900; }
+    .stake-unit { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 
     .presets {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 4px;
+      gap: 5px;
     }
 
     .preset-btn {
       border: 1px solid var(--line);
-      background: var(--panel-2);
+      background: var(--surface);
       color: var(--ink);
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 700;
-      padding: 6px 0;
-      border-radius: 7px;
+      padding: 7px 0;
+      border-radius: 999px;
       cursor: pointer;
     }
-
-    .preset-btn.active {
-      background: var(--amber);
-      color: #080a0f;
-      border-color: var(--amber);
-    }
+    .preset-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     .signal-box {
       display: flex;
@@ -305,117 +267,105 @@
       align-items: center;
       text-align: center;
     }
+    .signal-mult { font-family: var(--display); font-size: 42px; font-weight: 900; color: var(--court); line-height: 1; }
+    .signal-conf { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--green); }
 
-    .signal-mult {
-      font-family: var(--mono);
-      font-size: 25px;
-      font-weight: 800;
-      color: var(--amber);
-    }
+    .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .signal-conf {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--green);
-    }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-primary, .btn-secondary, .btn-amber {
-      height: 48px;
-      border-radius: 13px;
+    .btn-primary, .btn-secondary, .btn-court {
+      height: 52px;
+      border-radius: 999px;
       border: none;
-      font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.1s ease, filter 0.15s ease;
+      transition: transform 0.1s ease, background 0.15s ease;
     }
+    .btn-primary:active, .btn-secondary:active, .btn-court:active { transform: scale(0.985); }
 
-    .btn-primary:active, .btn-secondary:active, .btn-amber:active {
-      transform: scale(0.99);
-    }
-
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-secondary { background: var(--coral); color: #fff; }
-    .btn-amber {
-      background: linear-gradient(135deg, var(--amber-bright), var(--amber));
-      color: #080a0f;
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-secondary { background: var(--court); color: #fff; }
+    .btn-court {
+      background: var(--court);
+      color: #fff;
       width: 100%;
-      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.22);
+      box-shadow: 0 14px 28px rgba(255, 90, 31, 0.25);
     }
-
-    .btn-primary:disabled, .btn-secondary:disabled, .btn-amber:disabled {
+    .btn-court:hover { background: var(--court-dark); }
+    .btn-primary:disabled, .btn-secondary:disabled, .btn-court:disabled {
       opacity: 0.45;
       cursor: not-allowed;
       box-shadow: none;
     }
 
-    /* --- MODE FOOT (EDITORIAL DESK) --- */
-    .foot-card {
-      background: var(--panel);
-      border: 1px solid var(--line-strong);
-      border-radius: 22px;
-      padding: 18px;
+    /* --- MODE FOOT (BASKETBALL E-COMMERCE EDITORIAL CARDS) --- */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 18px;
+      box-shadow: 0 16px 40px rgba(17, 19, 23, 0.05);
     }
 
     @media (min-width: 768px) {
-      .foot-card { padding: 24px; gap: 16px; }
+      .hero-card { padding: 28px; gap: 22px; }
     }
 
-    .foot-header-row {
+    .hero-top {
       display: flex;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .foot-eyebrow {
+    .hero-kicker {
       font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--amber);
+      color: var(--court-dark);
       margin-bottom: 4px;
     }
 
-    .foot-title {
-      font-size: 20px;
+    .hero-title {
+      font-family: var(--display);
+      font-size: 42px;
       font-weight: 900;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
+      line-height: 0.94;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
     }
 
-    .foot-sub {
-      font-size: 12.5px;
+    .hero-sub {
+      font-size: 13px;
       color: var(--muted);
+      max-width: 44ch;
       line-height: 1.45;
-      margin-top: 5px;
     }
 
     .pd-selector {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      background: #090c12;
+      gap: 14px;
+      background: var(--bg);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 14px;
+      border-radius: 24px;
+      padding: 16px;
     }
 
     .pd-field-label {
       display: block;
       font-family: var(--mono);
       font-size: 10px;
+      font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -425,55 +375,56 @@
     .pd-row {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
     }
 
     .pd-team-box {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       min-width: 0;
     }
 
     .pd-team-preview {
       display: flex;
       align-items: center;
-      gap: 11px;
-      min-height: 62px;
-      padding: 9px 12px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(25, 32, 46, 0.9), rgba(16, 21, 32, 0.95));
-      border: 1px solid var(--line-strong);
+      gap: 12px;
+      min-height: 74px;
+      padding: 12px 14px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
     }
 
     .pd-logo {
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       object-fit: contain;
       flex-shrink: 0;
     }
 
     .pd-monogram {
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--mono);
-      font-weight: 800;
-      font-size: 11px;
-      color: #080a0f;
-      background: var(--amber);
+      font-family: var(--display);
+      font-weight: 900;
+      font-size: 17px;
+      color: #fff;
+      background: var(--ink);
       flex-shrink: 0;
     }
 
     .pd-team-name {
+      font-family: var(--display);
+      font-size: 24px;
       font-weight: 800;
-      font-size: 14px;
-      letter-spacing: -0.01em;
-      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -481,10 +432,10 @@
 
     .pd-select, textarea#match-context {
       width: 100%;
-      background: var(--panel);
+      background: var(--surface);
       color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 11px;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
       padding: 10px 12px;
       font-family: var(--sans);
       font-size: 13px;
@@ -492,34 +443,34 @@
 
     .pd-select:focus, textarea#match-context:focus {
       outline: none;
-      border-color: var(--amber);
+      border-color: var(--court);
     }
 
     .pd-swap-btn {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
       border: 1px solid var(--line-strong);
-      background: var(--panel-2);
+      background: var(--surface);
       color: var(--ink);
-      font-size: 16px;
+      font-size: 17px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-top: 24px;
-      transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+      margin-top: 26px;
+      transition: all 0.15s ease;
     }
-
     .pd-swap-btn:hover {
-      border-color: var(--amber);
-      color: var(--amber);
+      background: var(--ink);
+      color: #fff;
       transform: rotate(180deg);
     }
 
     .pd-details summary {
       cursor: pointer;
       font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
       user-select: none;
     }
@@ -531,27 +482,26 @@
       line-height: 1.45;
     }
 
-    @media (max-width: 390px) {
+    @media (max-width: 520px) {
       .pd-row { grid-template-columns: 1fr; }
       .pd-swap-btn { margin: 0 auto; transform: rotate(90deg); }
     }
 
-    /* --- FICHE PRONOSTIC --- */
+    /* --- FICHE DROP / PICK (DARK CONTRAST CARD IN LIGHT UI) --- */
     .result-box {
-      background: linear-gradient(180deg, #0d121c, #080b11);
-      border: 1px solid var(--line-strong);
-      border-radius: 18px;
-      padding: 16px;
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--ink);
+      background: var(--dark-card);
+      color: #fff;
+      border-radius: 26px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: 0 18px 36px rgba(17, 19, 23, 0.14);
     }
 
     .result-muted {
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 13px;
       white-space: pre-wrap;
     }
 
@@ -560,173 +510,137 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .foot-kicker {
       font-family: var(--mono);
       font-size: 9.5px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.6);
     }
 
     .foot-score {
-      font-family: var(--mono);
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      color: var(--ink);
-      line-height: 1.05;
+      font-family: var(--display);
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 0.95;
+      color: #fff;
     }
 
     .foot-conf {
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 700;
-      padding: 5px 11px;
+      font-weight: 800;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--green);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(15, 157, 88, 0.2);
+      color: #4ade80;
       white-space: nowrap;
     }
-    .foot-conf.mid {
-      background: var(--amber-soft);
-      color: var(--amber);
-      border-color: rgba(245, 158, 11, 0.3);
-    }
-    .foot-conf.low {
-      background: rgba(239, 68, 68, 0.15);
-      color: var(--red);
-      border-color: rgba(239, 68, 68, 0.3);
-    }
+    .foot-conf.mid { background: var(--court-soft); color: #ff946b; }
+    .foot-conf.low { background: rgba(217, 48, 37, 0.22); color: #fca5a5; }
 
     .foot-picks {
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 8px;
+      gap: 10px;
     }
-    @media (max-width: 420px) {
-      .foot-picks { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 480px) { .foot-picks { grid-template-columns: 1fr; } }
 
     .pick-box {
-      background: var(--panel);
-      border: 1px solid rgba(245, 158, 11, 0.32);
-      border-radius: 13px;
-      padding: 10px 12px;
+      background: var(--court);
+      color: #fff;
+      border-radius: 18px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 3px;
     }
     .pick-box.safe {
-      border-color: var(--line-strong);
+      background: var(--dark-card-2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .pick-label {
       font-family: var(--mono);
       font-size: 9.5px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--amber);
-    }
-    .pick-box.safe .pick-label {
-      color: var(--muted);
+      opacity: 0.85;
     }
     .pick-val {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink);
+      font-family: var(--display);
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.05;
+      text-transform: uppercase;
     }
 
     .foot-angle {
       font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.45;
     }
 
-    .foot-prob-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .foot-prob-wrap { display: flex; flex-direction: column; gap: 6px; }
     .foot-prob-labels {
       display: flex;
       justify-content: space-between;
       font-family: var(--mono);
       font-size: 11px;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.7);
     }
-
     .foot-prob-bar {
       display: flex;
-      height: 7px;
+      height: 8px;
       border-radius: 999px;
       overflow: hidden;
-      background: var(--panel);
+      background: rgba(255, 255, 255, 0.12);
       gap: 2px;
     }
+    .foot-prob-bar i { display: block; height: 100%; }
 
-    .foot-prob-bar i {
-      display: block;
-      height: 100%;
-    }
-
-    .foot-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .foot-pills { display: flex; flex-wrap: wrap; gap: 7px; }
     .foot-pill {
       font-family: var(--mono);
-      font-size: 11.5px;
-      padding: 5px 10px;
+      font-size: 11px;
+      padding: 6px 11px;
       border-radius: 999px;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      color: var(--muted);
+      background: var(--dark-card-2);
+      color: rgba(255, 255, 255, 0.75);
     }
-    .foot-pill strong { color: var(--ink); }
+    .foot-pill strong { color: #fff; }
 
     .foot-meta {
-      font-size: 12px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      padding-top: 10px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.76);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
-    .foot-meta strong { color: var(--ink); font-weight: 600; }
+    .foot-meta strong { color: #fff; }
 
-    .foot-actions {
-      display: flex;
-      justify-content: flex-end;
-    }
+    .foot-actions { display: flex; justify-content: flex-end; }
 
     .btn-more {
-      border: 1px solid var(--line-strong);
-      background: var(--panel-2);
-      color: var(--amber);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+      color: #fff;
       font-family: var(--mono);
       font-size: 11px;
-      font-weight: 700;
-      padding: 7px 13px;
+      font-weight: 800;
+      padding: 8px 14px;
       border-radius: 999px;
       cursor: pointer;
     }
-    .btn-more:hover {
-      border-color: var(--amber);
-    }
+    .btn-more:hover { background: #fff; color: var(--ink); }
 
-    .foot-raw {
-      white-space: pre-wrap;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .foot-raw { white-space: pre-wrap; font-size: 12.5px; color: rgba(255, 255, 255, 0.8); }
   </style>
 </head>
 <body>
@@ -734,9 +648,8 @@
   <main class="console">
     <header class="top">
       <div class="brand">
-        <span class="brand-dot"></span>
-        <span>PREDICTOR</span>
-        <span class="brand-tag" id="mode-badge">CRASH</span>
+        <span>COURT &amp; PITCH</span>
+        <span class="brand-pill" id="mode-badge">CRASH</span>
       </div>
       <div class="mode-switch">
         <button class="mode-btn active" id="switch-crash" type="button">CRASH</button>
@@ -770,7 +683,7 @@
         <div class="ctrl-row">
           <div class="stake-box">
             <div class="box-label">
-              <span>MISE RAPIDE</span>
+              <span>Mise rapide</span>
               <span id="gain-preview">GAIN : 0</span>
             </div>
             <div class="stake-input-wrap">
@@ -788,30 +701,30 @@
           </div>
 
           <div class="signal-box">
-            <div class="box-label"><span>SIGNAL CIBLE</span></div>
+            <div class="box-label"><span>Signal cible</span></div>
             <div class="signal-mult" id="signal-mult">1.85x</div>
             <div class="signal-conf" id="signal-conf">FIABILITÉ 92%</div>
           </div>
         </div>
 
         <div class="action-row">
-          <button class="btn-primary" id="btn-start" type="button">LANCER LA MANCHE</button>
-          <button class="btn-secondary" id="btn-cashout" type="button" disabled>ENCAISSER</button>
+          <button class="btn-primary" id="btn-start" type="button">Lancer la manche</button>
+          <button class="btn-secondary" id="btn-cashout" type="button" disabled>Encaisser</button>
         </div>
       </div>
     </section>
 
     <!-- VUE FOOT (LLM) -->
     <section class="view" id="view-foot">
-      <div class="foot-card">
-        <div class="foot-header-row">
+      <div class="hero-card">
+        <div class="hero-top">
           <div>
-            <div class="foot-eyebrow">Match Desk · Tipster AI</div>
-            <div class="foot-title">Pronostic & Lecture Match</div>
-            <p class="foot-sub">
-              Un seul appel API par affiche. Pick principal, couverture, score estimé et stats clés.
-            </p>
+            <div class="hero-kicker">Matchday Drop · Tipster Desk</div>
+            <h1 class="hero-title">Pronostic du match</h1>
           </div>
+          <p class="hero-sub">
+            1 appel API par affiche. Pick principal, couverture, score estimé et lecture stats.
+          </p>
         </div>
 
         <div class="pd-selector" id="pd-foot-selector">
@@ -848,7 +761,7 @@
           </details>
         </div>
 
-        <button class="btn-amber" id="btn-analyze-foot" type="button">Générer le pronostic</button>
+        <button class="btn-court" id="btn-analyze-foot" type="button">Générer le pronostic</button>
 
         <div class="result-box result-muted" id="foot-result">La fiche pronostic, le score estimé et les stats apparaîtront ici.</div>
       </div>
@@ -894,10 +807,7 @@
       };
 
       const ctx = el.canvas.getContext('2d');
-      let stake = 10;
-      let running = false;
-      let cashedOutAt = null;
-      let currentMult = 1.0;
+      let stake = 10, running = false, cashedOutAt = null, currentMult = 1.0;
 
       const fit = () => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -909,29 +819,19 @@
       window.addEventListener('resize', fit);
 
       const drawScene = (pts, crashed = false) => {
-        const w = el.canvas.clientWidth;
-        const h = el.canvas.clientHeight;
+        const w = el.canvas.clientWidth, h = el.canvas.clientHeight;
         ctx.clearRect(0, 0, w, h);
 
-        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
         ctx.lineWidth = 1;
-        for (let x = 30; x < w; x += 36) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-        }
-        for (let y = 25; y < h; y += 30) {
-          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-        }
+        for (let x = 30; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 25; y < h; y += 30) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
 
         if (pts.length < 2) return;
 
         const grad = ctx.createLinearGradient(0, 0, 0, h);
-        if (crashed) {
-          grad.addColorStop(0, 'rgba(239, 68, 68, 0.25)');
-          grad.addColorStop(1, 'rgba(239, 68, 68, 0.0)');
-        } else {
-          grad.addColorStop(0, 'rgba(245, 158, 11, 0.25)');
-          grad.addColorStop(1, 'rgba(245, 158, 11, 0.0)');
-        }
+        grad.addColorStop(0, crashed ? 'rgba(255,107,107,0.28)' : 'rgba(255,90,31,0.32)');
+        grad.addColorStop(1, 'rgba(255,90,31,0)');
 
         ctx.beginPath();
         ctx.moveTo(pts[0].x, h);
@@ -944,20 +844,17 @@
         ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
         for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-        ctx.strokeStyle = crashed ? '#ef4444' : '#f59e0b';
-        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = crashed ? '#ff6b6b' : '#ff5a1f';
+        ctx.lineWidth = 2.6;
         ctx.stroke();
 
         const tip = pts[pts.length - 1];
         ctx.save();
         ctx.translate(tip.x, tip.y);
         ctx.rotate(crashed ? 0.6 : -0.25);
-        ctx.fillStyle = crashed ? '#ef4444' : '#fbbf24';
+        ctx.fillStyle = crashed ? '#ff6b6b' : '#ff8552';
         ctx.beginPath();
-        ctx.moveTo(8, 0);
-        ctx.lineTo(-6, -5);
-        ctx.lineTo(-3, 0);
-        ctx.lineTo(-6, 5);
+        ctx.moveTo(8, 0); ctx.lineTo(-6, -5); ctx.lineTo(-3, 0); ctx.lineTo(-6, 5);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
@@ -968,9 +865,7 @@
         span.className = 'h-item ' + (val >= 2 ? 'high' : val < 1.3 ? 'low' : '');
         span.textContent = val.toFixed(2) + 'x';
         el.historyBar.prepend(span);
-        if (el.historyBar.children.length > 8) {
-          el.historyBar.lastElementChild.remove();
-        }
+        if (el.historyBar.children.length > 8) el.historyBar.lastElementChild.remove();
       };
 
       el.presets.addEventListener('click', (e) => {
@@ -978,9 +873,7 @@
         stake = Number(e.target.dataset.val);
         el.stakeVal.textContent = stake;
         el.potDisplay.textContent = `MISE : ${stake}`;
-        el.presets.querySelectorAll('.preset-btn').forEach((b) => {
-          b.classList.toggle('active', Number(b.dataset.val) === stake);
-        });
+        el.presets.querySelectorAll('.preset-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.val) === stake));
       });
 
       el.btnCashout.addEventListener('click', () => {
@@ -994,9 +887,7 @@
 
       el.btnStart.addEventListener('click', () => {
         if (running) return;
-        running = true;
-        cashedOutAt = null;
-        currentMult = 1.0;
+        running = true; cashedOutAt = null; currentMult = 1.0;
 
         const targetSignal = +(Math.random() * (2.35 - 1.35) + 1.35).toFixed(2);
         const conf = Math.floor(Math.random() * (96 - 88 + 1) + 88);
@@ -1012,20 +903,13 @@
         el.btnCashout.disabled = false;
         el.info.textContent = 'Courbe active — Encaisse avant le crash';
 
-        const t0 = performance.now();
-        const pts = [];
-
+        const t0 = performance.now(), pts = [];
         const loop = (now) => {
-          const w = el.canvas.clientWidth;
-          const h = el.canvas.clientHeight;
+          const w = el.canvas.clientWidth, h = el.canvas.clientHeight;
           const p = Math.min((now - t0) / duration, 1);
-
           currentMult = 1 + (crashPoint - 1) * Math.pow(p, 1.45);
           el.mult.textContent = currentMult.toFixed(2) + 'x';
-
-          if (cashedOutAt === null) {
-            el.gainPreview.textContent = `GAIN : +${Math.round(stake * currentMult)}`;
-          }
+          if (cashedOutAt === null) el.gainPreview.textContent = `GAIN : +${Math.round(stake * currentMult)}`;
 
           const x = 14 + p * (w - 28);
           const norm = Math.min((currentMult - 1) / 2.4, 1);
@@ -1033,9 +917,8 @@
           pts.push({ x, y });
           drawScene(pts, false);
 
-          if (p < 1) {
-            requestAnimationFrame(loop);
-          } else {
+          if (p < 1) requestAnimationFrame(loop);
+          else {
             currentMult = crashPoint;
             el.mult.textContent = crashPoint.toFixed(2) + 'x';
             el.mult.className = 'hud-mult crash';
@@ -1050,13 +933,11 @@
               el.gainPreview.textContent = 'GAIN : 0';
               el.info.textContent = `Crash à ${crashPoint.toFixed(2)}x — Mise perdue (${stake})`;
             }
-
             pushHistory(crashPoint);
             el.btnStart.disabled = false;
             running = false;
           }
         };
-
         requestAnimationFrame(loop);
       });
 
@@ -1073,22 +954,14 @@
       const footResult = document.getElementById('foot-result');
 
       const formatName = (str) =>
-        (str || '')
-          .replace(/\.(png|jpe?g|webp|svg)$/i, '')
-          .replace(/[-_]+/g, ' ')
-          .replace(/\b\w/g, (c) => c.toUpperCase())
-          .trim();
+        (str || '').replace(/\.(png|jpe?g|webp|svg)$/i, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).trim();
 
       function renderPreview(container, team) {
         container.innerHTML = '';
         if (!team) {
-          const empty = document.createElement('span');
-          empty.className = 'pd-team-name result-muted';
-          empty.textContent = 'Aucune équipe';
-          container.appendChild(empty);
+          container.innerHTML = '<span class="pd-team-name result-muted">Aucune équipe</span>';
           return;
         }
-
         const label = formatName(team.name || team.id);
         const short = (team.short || label.slice(0, 3)).toUpperCase();
 
@@ -1096,7 +969,6 @@
         img.className = 'pd-logo';
         img.src = team.logo;
         img.alt = label;
-
         img.onerror = () => {
           const badge = document.createElement('span');
           badge.className = 'pd-monogram';
@@ -1107,16 +979,12 @@
         const name = document.createElement('span');
         name.className = 'pd-team-name';
         name.textContent = label;
-
         container.append(img, name);
       }
 
       function populateTeams() {
         const selectedLeague = leagueEl.value;
-        const filtered = selectedLeague === 'ALL'
-          ? allTeams
-          : allTeams.filter((t) => (t.league || 'Autres') === selectedLeague);
-
+        const filtered = selectedLeague === 'ALL' ? allTeams : allTeams.filter((t) => (t.league || 'Autres') === selectedLeague);
         const fill = (select) => {
           select.innerHTML = '';
           filtered.forEach((team) => {
@@ -1126,26 +994,22 @@
             select.appendChild(opt);
           });
         };
-
         fill(homeEl);
         fill(awayEl);
         if (filtered.length > 1) awayEl.selectedIndex = 1;
-
         updatePreviews();
       }
 
       function updatePreviews() {
-        const homeTeam = allTeams.find((t) => t.id === homeEl.value);
-        const awayTeam = allTeams.find((t) => t.id === awayEl.value);
-        renderPreview(homePreview, homeTeam);
-        renderPreview(awayPreview, awayTeam);
+        renderPreview(homePreview, allTeams.find((t) => t.id === homeEl.value));
+        renderPreview(awayPreview, allTeams.find((t) => t.id === awayEl.value));
       }
 
       function getSelectedMatchText() {
-        const homeTeam = allTeams.find((t) => t.id === homeEl.value);
-        const awayTeam = allTeams.find((t) => t.id === awayEl.value);
-        const home = formatName(homeTeam ? (homeTeam.name || homeTeam.id) : homeEl.value);
-        const away = formatName(awayTeam ? (awayTeam.name || awayTeam.id) : awayEl.value);
+        const h = allTeams.find((t) => t.id === homeEl.value);
+        const a = allTeams.find((t) => t.id === awayEl.value);
+        const home = formatName(h ? (h.name || h.id) : homeEl.value);
+        const away = formatName(a ? (a.name || a.id) : awayEl.value);
         const league = leagueEl.value !== 'ALL' ? ` [${leagueEl.value}]` : '';
         const ctxText = contextEl.value.trim();
         return `${home} vs ${away}${league}${ctxText ? `. Contexte : ${ctxText}` : ''}`;
@@ -1159,34 +1023,22 @@
       leagueEl.addEventListener('change', populateTeams);
       homeEl.addEventListener('change', updatePreviews);
       awayEl.addEventListener('change', updatePreviews);
-
       swapBtn.addEventListener('click', () => {
-        const tmp = homeEl.value;
-        homeEl.value = awayEl.value;
-        awayEl.value = tmp;
+        const tmp = homeEl.value; homeEl.value = awayEl.value; awayEl.value = tmp;
         updatePreviews();
       });
 
       fetch('/data/teams.json')
-        .then((res) => {
-          if (!res.ok) throw new Error('teams.json introuvable');
-          return res.json();
-        })
+        .then((res) => { if (!res.ok) throw new Error('teams.json introuvable'); return res.json(); })
         .then((data) => {
           allTeams = Array.isArray(data)
             ? data
-            : (data.leagues || []).flatMap((l) =>
-                (l.teams || []).map((t) => ({ ...t, league: l.name || l.id }))
-              );
-
-          const leagues = [...new Set(allTeams.map((t) => t.league || 'Autres'))].sort();
-          leagues.forEach((lg) => {
+            : (data.leagues || []).flatMap((l) => (l.teams || []).map((t) => ({ ...t, league: l.name || l.id })));
+          [...new Set(allTeams.map((t) => t.league || 'Autres'))].sort().forEach((lg) => {
             const opt = document.createElement('option');
-            opt.value = lg;
-            opt.textContent = lg;
+            opt.value = lg; opt.textContent = lg;
             leagueEl.appendChild(opt);
           });
-
           populateTeams();
         })
         .catch((err) => {
@@ -1196,8 +1048,7 @@
         });
 
       // --- PRONOSTIC FOOT (1 SEUL APPEL LLM + TOGGLE LOCAL) ---
-      let lastMatchKey = '';
-      let isDetailedView = false;
+      let lastMatchKey = '', isDetailedView = false;
       const footCache = new Map();
 
       const buildFootPrompt = (rawText) => `
@@ -1224,11 +1075,7 @@ RISQUE: 1 phrase sur ce qui casse le pronostic
 `.trim();
 
       function parseFootCard(raw) {
-        const clean = String(raw || '')
-          .replace(/\*\*/g, '')
-          .replace(/[\[\]]/g, '')
-          .trim();
-
+        const clean = String(raw || '').replace(/\*\*/g, '').replace(/[\[\]]/g, '').trim();
         const pick = (...keys) => {
           for (const key of keys) {
             const m = clean.match(new RegExp(`^${key}\\s*[:\\-]\\s*(.+)$`, 'mi'));
@@ -1236,10 +1083,8 @@ RISQUE: 1 phrase sur ce qui casse le pronostic
           }
           return '';
         };
-
         const scoreRaw = pick('SCORE', 'SCORE EST', 'SCORE PROBABLE');
         const scoreMatch = scoreRaw.match(/(\d+\s*[-–]\s*\d+)/);
-
         return {
           pickMarket: pick('PICK', 'PRONOSTIC'),
           safeMarket: pick('SAFE', 'COUVERTURE'),
@@ -1261,32 +1106,18 @@ RISQUE: 1 phrase sur ce qui casse le pronostic
       function parseProbsBar(probsStr) {
         const m = String(probsStr || '').match(/(\d{1,3})\s*%?\s*\|\s*N?\s*(\d{1,3})\s*%?\s*\|\s*2?\s*(\d{1,3})\s*%?/i);
         if (!m) return null;
-        const p1 = Number(m[1]);
-        const pn = Number(m[2]);
-        const p2 = Number(m[3]);
-        const sum = p1 + pn + p2;
+        const p1 = Number(m[1]), pn = Number(m[2]), p2 = Number(m[3]), sum = p1 + pn + p2;
         if (!sum) return null;
-        const r1 = Math.round((p1 / sum) * 100);
-        const rn = Math.round((pn / sum) * 100);
-        const r2 = Math.max(0, 100 - r1 - rn);
-        return { p1: r1, pn: rn, p2: r2 };
+        const r1 = Math.round((p1 / sum) * 100), rn = Math.round((pn / sum) * 100);
+        return { p1: r1, pn: rn, p2: Math.max(0, 100 - r1 - rn) };
       }
 
-      const escapeHtml = (s) =>
-        String(s || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
+      const escapeHtml = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
       function renderFootCard(raw, detailed = false) {
         const card = parseFootCard(raw);
         const confLower = card.conf.toLowerCase();
-        const confClass = confLower.includes('faible')
-          ? 'low'
-          : confLower.includes('moyen')
-            ? 'mid'
-            : '';
-
+        const confClass = confLower.includes('faible') ? 'low' : confLower.includes('moyen') ? 'mid' : '';
         const hasStructured = Boolean(card.score || card.angle || card.probs || card.pickMarket);
         footResult.className = 'result-box';
 
@@ -1297,36 +1128,20 @@ RISQUE: 1 phrase sur ce qui casse le pronostic
 
         const picksHtml = (card.pickMarket || card.safeMarket) ? `
           <div class="foot-picks">
-            ${card.pickMarket ? `
-              <div class="pick-box">
-                <span class="pick-label">Pick principal</span>
-                <span class="pick-val">${escapeHtml(card.pickMarket)}</span>
-              </div>
-            ` : ''}
-            ${card.safeMarket ? `
-              <div class="pick-box safe">
-                <span class="pick-label">Couverture</span>
-                <span class="pick-val">${escapeHtml(card.safeMarket)}</span>
-              </div>
-            ` : ''}
-          </div>
-        ` : '';
+            ${card.pickMarket ? `<div class="pick-box"><span class="pick-label">Pick principal</span><span class="pick-val">${escapeHtml(card.pickMarket)}</span></div>` : ''}
+            ${card.safeMarket ? `<div class="pick-box safe"><span class="pick-label">Couverture</span><span class="pick-val">${escapeHtml(card.safeMarket)}</span></div>` : ''}
+          </div>` : '';
 
         const bar = parseProbsBar(card.probs);
         const probBarHtml = bar ? `
           <div class="foot-prob-wrap">
-            <div class="foot-prob-labels">
-              <span>1 · ${bar.p1}%</span>
-              <span>N · ${bar.pn}%</span>
-              <span>2 · ${bar.p2}%</span>
-            </div>
+            <div class="foot-prob-labels"><span>1 · ${bar.p1}%</span><span>N · ${bar.pn}%</span><span>2 · ${bar.p2}%</span></div>
             <div class="foot-prob-bar">
-              <i style="width:${bar.p1}%;background:var(--amber)"></i>
-              <i style="width:${bar.pn}%;background:var(--muted)"></i>
-              <i style="width:${bar.p2}%;background:var(--blue)"></i>
+              <i style="width:${bar.p1}%;background:#ff5a1f"></i>
+              <i style="width:${bar.pn}%;background:#94a3b8"></i>
+              <i style="width:${bar.p2}%;background:#3b82f6"></i>
             </div>
-          </div>
-        ` : '';
+          </div>` : '';
 
         const pills = [
           card.xg && `<span class="foot-pill">xG <strong>${escapeHtml(card.xg)}</strong></span>`,
@@ -1355,9 +1170,7 @@ RISQUE: 1 phrase sur ce qui casse le pronostic
           ${pills ? `<div class="foot-pills">${pills}</div>` : ''}
           ${metaLines ? `<div class="foot-meta">${metaLines}</div>` : ''}
           <div class="foot-actions">
-            <button type="button" class="btn-more" id="btn-toggle-detail">
-              ${detailed ? 'RÉDUIRE' : 'VOIR PLUS'}
-            </button>
+            <button type="button" class="btn-more" id="btn-toggle-detail">${detailed ? 'RÉDUIRE' : 'VOIR PLUS'}</button>
           </div>
         `;
 
@@ -1374,12 +1187,8 @@ RISQUE: 1 phrase sur ce qui casse le pronostic
           body: JSON.stringify({ prompt })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.error || `Erreur serveur (${res.status})`);
-        }
-        if (!data.text) {
-          throw new Error('Réponse vide du serveur.');
-        }
+        if (!res.ok) throw new Error(data.error || `Erreur serveur (${res.status})`);
+        if (!data.text) throw new Error('Réponse vide du serveur.');
         return data.text;
       }
 
