@@ -6,17 +6,20 @@
   <title>PREDICTOR DESK — Crash & Foot</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0e14;
-      --panel: #131822;
-      --panel-2: #19202e;
+      --bg: #080a0f;
+      --panel: #101520;
+      --panel-2: #161d2c;
+      --surface-glow: radial-gradient(620px 240px at 50% -10%, rgba(245, 158, 11, 0.12), transparent 70%);
       --line: rgba(255, 255, 255, 0.08);
-      --ink: #f1f5f9;
-      --muted: #9fb0c7;
+      --line-strong: rgba(255, 255, 255, 0.14);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
       --dim: #556075;
       --amber: #f59e0b;
+      --amber-bright: #fbbf24;
       --amber-soft: rgba(245, 158, 11, 0.14);
       --blue: #2563eb;
       --coral: #e11d48;
@@ -34,45 +37,56 @@
     }
 
     body {
-      background: var(--bg);
+      background: var(--surface-glow), var(--bg);
       color: var(--ink);
       font-family: var(--sans);
       min-height: 100dvh;
       display: flex;
       justify-content: center;
-      padding: 12px;
+      padding: 14px;
     }
 
     .console {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
     @media (min-width: 768px) {
-      body { padding: 24px 16px; }
-      .console { max-width: 580px; gap: 14px; }
+      body { padding: 28px 18px; }
+      .console { max-width: 640px; gap: 16px; }
     }
 
+    /* --- TOP BAR --- */
     .top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 10px 14px;
+      background: rgba(16, 21, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 11px 15px;
     }
 
     .brand {
-      font-weight: 800;
+      font-weight: 900;
       font-size: 14px;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--amber);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.7);
     }
 
     .brand-tag {
@@ -80,8 +94,9 @@
       font-size: 10.5px;
       color: var(--amber);
       background: var(--amber-soft);
-      padding: 2px 7px;
-      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 3px 8px;
+      border-radius: 999px;
     }
 
     .mode-switch {
@@ -89,7 +104,7 @@
       gap: 4px;
       background: var(--bg);
       padding: 3px;
-      border-radius: 9px;
+      border-radius: 11px;
       border: 1px solid var(--line);
     }
 
@@ -100,14 +115,15 @@
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .mode-btn.active {
       background: var(--amber);
-      color: #0b0e14;
+      color: #080a0f;
     }
 
     .view {
@@ -128,8 +144,8 @@
       scrollbar-width: none;
       background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 8px 10px;
+      border-radius: 14px;
+      padding: 8px 11px;
     }
     .history-bar::-webkit-scrollbar { display: none; }
 
@@ -137,21 +153,21 @@
       font-family: var(--mono);
       font-size: 11.5px;
       font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
       background: var(--panel-2);
       color: var(--muted);
       white-space: nowrap;
     }
     .h-item.high { color: var(--amber); background: var(--amber-soft); }
-    .h-item.low  { color: var(--red); background: rgba(239, 68, 68, 0.12); }
+    .h-item.low  { color: var(--red); background: rgba(239, 68, 68, 0.14); }
 
     .stage {
       position: relative;
-      height: 185px;
-      background: #090c11;
-      border: 1px solid var(--line);
-      border-radius: 16px;
+      height: 190px;
+      background: #07090e;
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
       overflow: hidden;
     }
 
@@ -164,7 +180,7 @@
     .hud {
       position: absolute;
       inset: 0;
-      padding: 12px 14px;
+      padding: 13px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -175,25 +191,26 @@
       display: flex;
       justify-content: space-between;
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
       color: var(--muted);
     }
 
     .hud-mult {
       align-self: center;
       font-family: var(--mono);
-      font-size: 42px;
+      font-size: 44px;
       font-weight: 800;
       letter-spacing: -1.5px;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 6px 22px rgba(0, 0, 0, 0.85);
     }
     .hud-mult.crash { color: var(--red); }
 
     .hud-bottom {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
       text-align: center;
     }
@@ -201,11 +218,11 @@
     .controls-card {
       background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .ctrl-row {
@@ -220,13 +237,14 @@
     .stake-box, .signal-box {
       background: var(--bg);
       border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 9px;
+      border-radius: 14px;
+      padding: 10px;
     }
 
     .box-label {
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 10px;
+      letter-spacing: 0.06em;
       color: var(--muted);
       margin-bottom: 6px;
       display: flex;
@@ -239,8 +257,8 @@
       justify-content: space-between;
       background: var(--panel);
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 7px 10px;
+      border-radius: 10px;
+      padding: 7px 11px;
       margin-bottom: 7px;
     }
 
@@ -270,13 +288,13 @@
       font-size: 11px;
       font-weight: 700;
       padding: 6px 0;
-      border-radius: 6px;
+      border-radius: 7px;
       cursor: pointer;
     }
 
     .preset-btn.active {
       background: var(--amber);
-      color: #0b0e14;
+      color: #080a0f;
       border-color: var(--amber);
     }
 
@@ -290,7 +308,7 @@
 
     .signal-mult {
       font-family: var(--mono);
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 800;
       color: var(--amber);
     }
@@ -308,69 +326,99 @@
     }
 
     .btn-primary, .btn-secondary, .btn-amber {
-      height: 46px;
-      border-radius: 11px;
+      height: 48px;
+      border-radius: 13px;
       border: none;
       font-family: var(--sans);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:active, .btn-secondary:active, .btn-amber:active {
+      transform: scale(0.99);
     }
 
     .btn-primary { background: var(--blue); color: #fff; }
     .btn-secondary { background: var(--coral); color: #fff; }
-    .btn-amber { background: var(--amber); color: #0b0e14; width: 100%; }
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber-bright), var(--amber));
+      color: #080a0f;
+      width: 100%;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.22);
+    }
 
     .btn-primary:disabled, .btn-secondary:disabled, .btn-amber:disabled {
       opacity: 0.45;
       cursor: not-allowed;
+      box-shadow: none;
     }
 
-    /* --- MODE FOOT --- */
+    /* --- MODE FOOT (EDITORIAL DESK) --- */
     .foot-card {
       background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     @media (min-width: 768px) {
-      .foot-card { padding: 20px; gap: 14px; }
+      .foot-card { padding: 24px; gap: 16px; }
+    }
+
+    .foot-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .foot-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 4px;
     }
 
     .foot-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
 
     .foot-sub {
       font-size: 12.5px;
       color: var(--muted);
       line-height: 1.45;
-      margin-top: 2px;
+      margin-top: 5px;
     }
 
     .pd-selector {
       display: flex;
       flex-direction: column;
       gap: 12px;
-      background: #090c11;
+      background: #090c12;
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 18px;
       padding: 14px;
     }
 
     .pd-field-label {
       display: block;
       font-family: var(--mono);
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.08em;
       margin-bottom: 6px;
     }
 
@@ -391,39 +439,40 @@
     .pd-team-preview {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-height: 56px;
-      padding: 8px 11px;
-      border-radius: 10px;
-      background: var(--panel);
-      border: 1px solid var(--line);
+      gap: 11px;
+      min-height: 62px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(25, 32, 46, 0.9), rgba(16, 21, 32, 0.95));
+      border: 1px solid var(--line-strong);
     }
 
     .pd-logo {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       object-fit: contain;
       flex-shrink: 0;
     }
 
     .pd-monogram {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-family: var(--mono);
       font-weight: 800;
       font-size: 11px;
-      color: #0b0e14;
+      color: #080a0f;
       background: var(--amber);
       flex-shrink: 0;
     }
 
     .pd-team-name {
-      font-weight: 700;
-      font-size: 13.5px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.01em;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
@@ -435,8 +484,8 @@
       background: var(--panel);
       color: var(--ink);
       border: 1px solid var(--line);
-      border-radius: 9px;
-      padding: 9px 11px;
+      border-radius: 11px;
+      padding: 10px 12px;
       font-family: var(--sans);
       font-size: 13px;
     }
@@ -447,10 +496,10 @@
     }
 
     .pd-swap-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
       background: var(--panel-2);
       color: var(--ink);
       font-size: 16px;
@@ -458,12 +507,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-top: 22px;
+      margin-top: 24px;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
     }
 
     .pd-swap-btn:hover {
       border-color: var(--amber);
       color: var(--amber);
+      transform: rotate(180deg);
     }
 
     .pd-details summary {
@@ -475,7 +526,7 @@
 
     textarea#match-context {
       margin-top: 8px;
-      min-height: 68px;
+      min-height: 70px;
       resize: vertical;
       line-height: 1.45;
     }
@@ -485,18 +536,18 @@
       .pd-swap-btn { margin: 0 auto; transform: rotate(90deg); }
     }
 
-    /* --- FICHE ANALYSE FOOT --- */
+    /* --- FICHE PRONOSTIC --- */
     .result-box {
-      background: #090c11;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px;
+      background: linear-gradient(180deg, #0d121c, #080b11);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      padding: 16px;
       font-size: 13px;
       line-height: 1.55;
       color: var(--ink);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .result-muted {
@@ -506,37 +557,88 @@
 
     .foot-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
     }
 
     .foot-kicker {
       font-family: var(--mono);
       font-size: 9.5px;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
     .foot-score {
       font-family: var(--mono);
-      font-size: 23px;
+      font-size: 28px;
       font-weight: 800;
-      letter-spacing: -0.5px;
-      color: var(--amber);
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      line-height: 1.05;
     }
 
     .foot-conf {
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
+      background: rgba(16, 185, 129, 0.15);
       color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      white-space: nowrap;
     }
-    .foot-conf.mid { background: var(--amber-soft); color: var(--amber); }
-    .foot-conf.low { background: rgba(239, 68, 68, 0.14); color: var(--red); }
+    .foot-conf.mid {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+    .foot-conf.low {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--red);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .foot-picks {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 8px;
+    }
+    @media (max-width: 420px) {
+      .foot-picks { grid-template-columns: 1fr; }
+    }
+
+    .pick-box {
+      background: var(--panel);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      border-radius: 13px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pick-box.safe {
+      border-color: var(--line-strong);
+    }
+    .pick-label {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .pick-box.safe .pick-label {
+      color: var(--muted);
+    }
+    .pick-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
 
     .foot-angle {
       font-size: 13.5px;
@@ -547,7 +649,7 @@
     .foot-prob-wrap {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .foot-prob-labels {
@@ -560,7 +662,7 @@
 
     .foot-prob-bar {
       display: flex;
-      height: 6px;
+      height: 7px;
       border-radius: 999px;
       overflow: hidden;
       background: var(--panel);
@@ -581,8 +683,8 @@
     .foot-pill {
       font-family: var(--mono);
       font-size: 11.5px;
-      padding: 5px 9px;
-      border-radius: 7px;
+      padding: 5px 10px;
+      border-radius: 999px;
       background: var(--panel);
       border: 1px solid var(--line);
       color: var(--muted);
@@ -593,7 +695,7 @@
       font-size: 12px;
       color: var(--muted);
       border-top: 1px solid var(--line);
-      padding-top: 9px;
+      padding-top: 10px;
       display: flex;
       flex-direction: column;
       gap: 5px;
@@ -606,17 +708,19 @@
     }
 
     .btn-more {
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-strong);
       background: var(--panel-2);
       color: var(--amber);
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
       cursor: pointer;
     }
-    .btn-more:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-more:hover {
+      border-color: var(--amber);
+    }
 
     .foot-raw {
       white-space: pre-wrap;
@@ -630,6 +734,7 @@
   <main class="console">
     <header class="top">
       <div class="brand">
+        <span class="brand-dot"></span>
         <span>PREDICTOR</span>
         <span class="brand-tag" id="mode-badge">CRASH</span>
       </div>
@@ -699,11 +804,14 @@
     <!-- VUE FOOT (LLM) -->
     <section class="view" id="view-foot">
       <div class="foot-card">
-        <div>
-          <div class="foot-title">Analyse Match Foot (LLM)</div>
-          <p class="foot-sub">
-            Sélectionne les deux équipes. Un seul appel API par match, bouton Plus instantané.
-          </p>
+        <div class="foot-header-row">
+          <div>
+            <div class="foot-eyebrow">Match Desk · Tipster AI</div>
+            <div class="foot-title">Pronostic & Lecture Match</div>
+            <p class="foot-sub">
+              Un seul appel API par affiche. Pick principal, couverture, score estimé et stats clés.
+            </p>
+          </div>
         </div>
 
         <div class="pd-selector" id="pd-foot-selector">
@@ -740,9 +848,9 @@
           </details>
         </div>
 
-        <button class="btn-amber" id="btn-analyze-foot" type="button">ANALYSER LE MATCH</button>
+        <button class="btn-amber" id="btn-analyze-foot" type="button">Générer le pronostic</button>
 
-        <div class="result-box result-muted" id="foot-result">La fiche du match apparaîtra ici.</div>
+        <div class="result-box result-muted" id="foot-result">La fiche pronostic, le score estimé et les stats apparaîtront ici.</div>
       </div>
     </section>
   </main>
@@ -1087,30 +1195,32 @@
           awayPreview.innerHTML = '<span class="pd-team-name result-muted">Erreur teams.json</span>';
         });
 
-      // --- ANALYSE FOOT (1 SEUL APPEL LLM + TOGGLE LOCAL) ---
+      // --- PRONOSTIC FOOT (1 SEUL APPEL LLM + TOGGLE LOCAL) ---
       let lastMatchKey = '';
       let isDetailedView = false;
       const footCache = new Map();
 
       const buildFootPrompt = (rawText) => `
-Analyste football pragmatique. Match : "${rawText}".
+Tu es un pronostiqueur football discipliné et pragmatique. Match : "${rawText}".
 Règles strictes :
 - Zéro fait inventé (pas de classement officiel, blessures confirmées ou compos exactes non fournies).
-- Estimations indicatives cohérentes entre elles (score estimé aligné avec xG et probabilités 1/N/2 total 100%).
+- Estimations cohérentes entre elles (1/N/2 = 100%, score aligné avec xG et marchés).
 - Zéro crochet [ ou ], zéro markdown (**), zéro intro ni conclusion.
 
 Réponds exactement avec ces lignes :
+PICK: marché principal court (ex: 2 ou N, Under 2.5, 1 DNB)
+SAFE: alternative prudente courte (ex: Under 3.5, X2)
 SCORE: X-Y
 CONF: Faible | Moyenne | Élevée
-ANGLE: 1 phrase courte et percutante
+ANGLE: 1 phrase de pronostiqueur qui justifie le pick
 PROBS: 1 XX% | N YY% | 2 ZZ%
 XG: dom-ext
 TIRS_CADRES: dom-ext
 POSS: dom%-ext%
 BTTS: Oui | Non
 O25: Oui | Non
-SCENARIO: 1-2 phrases courtes sur la physionomie du match
-RISQUE: 1 phrase courte sur le piège principal
+SCENARIO: 1-2 phrases sur le déroulé probable
+RISQUE: 1 phrase sur ce qui casse le pronostic
 `.trim();
 
       function parseFootCard(raw) {
@@ -1131,9 +1241,11 @@ RISQUE: 1 phrase courte sur le piège principal
         const scoreMatch = scoreRaw.match(/(\d+\s*[-–]\s*\d+)/);
 
         return {
+          pickMarket: pick('PICK', 'PRONOSTIC'),
+          safeMarket: pick('SAFE', 'COUVERTURE'),
           score: scoreMatch ? scoreMatch[1].replace(/\s+/g, '') : scoreRaw,
           conf: pick('CONF', 'CONFIANCE'),
-          angle: pick('ANGLE', 'TENDANCE', 'PRONOSTIC'),
+          angle: pick('ANGLE', 'TENDANCE'),
           probs: pick('PROBS', 'PROBABILITES'),
           xg: pick('XG', 'X_G'),
           shots: pick('TIRS_CADRES', 'TIRS CADRES', 'CADRES'),
@@ -1175,13 +1287,30 @@ RISQUE: 1 phrase courte sur le piège principal
             ? 'mid'
             : '';
 
-        const hasStructured = Boolean(card.score || card.angle || card.probs);
+        const hasStructured = Boolean(card.score || card.angle || card.probs || card.pickMarket);
         footResult.className = 'result-box';
 
         if (!hasStructured) {
           footResult.innerHTML = `<div class="foot-raw">${escapeHtml(card.raw)}</div>`;
           return;
         }
+
+        const picksHtml = (card.pickMarket || card.safeMarket) ? `
+          <div class="foot-picks">
+            ${card.pickMarket ? `
+              <div class="pick-box">
+                <span class="pick-label">Pick principal</span>
+                <span class="pick-val">${escapeHtml(card.pickMarket)}</span>
+              </div>
+            ` : ''}
+            ${card.safeMarket ? `
+              <div class="pick-box safe">
+                <span class="pick-label">Couverture</span>
+                <span class="pick-val">${escapeHtml(card.safeMarket)}</span>
+              </div>
+            ` : ''}
+          </div>
+        ` : '';
 
         const bar = parseProbsBar(card.probs);
         const probBarHtml = bar ? `
@@ -1215,11 +1344,12 @@ RISQUE: 1 phrase courte sur le piège principal
         footResult.innerHTML = `
           <div class="foot-head">
             <div>
-              <div class="foot-kicker">SCORE APPROXIMATIF</div>
+              <div class="foot-kicker">Score estimé</div>
               <span class="foot-score">${escapeHtml(card.score || '—')}</span>
             </div>
             ${card.conf ? `<span class="foot-conf ${confClass}">${escapeHtml(card.conf)}</span>` : ''}
           </div>
+          ${picksHtml}
           ${card.angle ? `<div class="foot-angle">${escapeHtml(card.angle)}</div>` : ''}
           ${probBarHtml}
           ${pills ? `<div class="foot-pills">${pills}</div>` : ''}
@@ -1276,7 +1406,7 @@ RISQUE: 1 phrase courte sur le piège principal
 
         btnAnalyzeFoot.disabled = true;
         footResult.className = 'result-box result-muted';
-        footResult.textContent = 'Lecture du match en cours...';
+        footResult.textContent = 'Lecture du match et calcul du pick...';
 
         try {
           const answer = await requestFootAnalysis(buildFootPrompt(matchText));
