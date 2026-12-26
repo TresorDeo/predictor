@@ -1,0 +1,674 @@
+﻿[
+    {
+        "id":  "alaves.png",
+        "name":  "alaves.png",
+        "short":  "ALA",
+        "logo":  "/logos/alaves.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "angers.png",
+        "name":  "angers.png",
+        "short":  "ANG",
+        "logo":  "/logos/angers.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "arsenal.png",
+        "name":  "arsenal.png",
+        "short":  "ARS",
+        "logo":  "/logos/arsenal.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "astonvilla.png",
+        "name":  "astonvilla.png",
+        "short":  "AST",
+        "logo":  "/logos/astonvilla.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "atalanta.png",
+        "name":  "atalanta.png",
+        "short":  "ATA",
+        "logo":  "/logos/atalanta.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "athletico.png",
+        "name":  "athletico.png",
+        "short":  "ATH",
+        "logo":  "/logos/athletico.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "augsburg.png",
+        "name":  "augsburg.png",
+        "short":  "AUG",
+        "logo":  "/logos/augsburg.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "auxerre.png",
+        "name":  "auxerre.png",
+        "short":  "AUX",
+        "logo":  "/logos/auxerre.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "barcelona.png",
+        "name":  "barcelona.png",
+        "short":  "BAR",
+        "logo":  "/logos/barcelona.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "bayerleverkusen.png",
+        "name":  "bayerleverkusen.png",
+        "short":  "BAY",
+        "logo":  "/logos/bayerleverkusen.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "bayernmunchen.png",
+        "name":  "bayernmunchen.png",
+        "short":  "BAY",
+        "logo":  "/logos/bayernmunchen.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "betis.png",
+        "name":  "betis.png",
+        "short":  "BET",
+        "logo":  "/logos/betis.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "bilbao.png",
+        "name":  "bilbao.png",
+        "short":  "BIL",
+        "logo":  "/logos/bilbao.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "bologna.png",
+        "name":  "bologna.png",
+        "short":  "BOL",
+        "logo":  "/logos/bologna.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "borussiadortmund.png",
+        "name":  "borussiadortmund.png",
+        "short":  "BOR",
+        "logo":  "/logos/borussiadortmund.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "borussiamonchengladbach.png",
+        "name":  "borussiamonchengladbach.png",
+        "short":  "BOR",
+        "logo":  "/logos/borussiamonchengladbach.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "bournemouth.png",
+        "name":  "bournemouth.png",
+        "short":  "BOU",
+        "logo":  "/logos/bournemouth.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "brentford.png",
+        "name":  "brentford.png",
+        "short":  "BRE",
+        "logo":  "/logos/brentford.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "brest.png",
+        "name":  "brest.png",
+        "short":  "BRE",
+        "logo":  "/logos/brest.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "brighton.png",
+        "name":  "brighton.png",
+        "short":  "BRI",
+        "logo":  "/logos/brighton.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "cagliari.png",
+        "name":  "cagliari.png",
+        "short":  "CAG",
+        "logo":  "/logos/cagliari.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "celta.png",
+        "name":  "celta.png",
+        "short":  "CEL",
+        "logo":  "/logos/celta.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "chelsea.png",
+        "name":  "chelsea.png",
+        "short":  "CHE",
+        "logo":  "/logos/chelsea.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "como1907.png",
+        "name":  "como1907.png",
+        "short":  "COM",
+        "logo":  "/logos/como1907.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "coruna.png",
+        "name":  "coruna.png",
+        "short":  "COR",
+        "logo":  "/logos/coruna.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "coventrycity.png",
+        "name":  "coventrycity.png",
+        "short":  "COV",
+        "logo":  "/logos/coventrycity.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "crystalpalace.png",
+        "name":  "crystalpalace.png",
+        "short":  "CRY",
+        "logo":  "/logos/crystalpalace.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "eintrachtfrankfurt.png",
+        "name":  "eintrachtfrankfurt.png",
+        "short":  "EIN",
+        "logo":  "/logos/eintrachtfrankfurt.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "elche.png",
+        "name":  "elche.png",
+        "short":  "ELC",
+        "logo":  "/logos/elche.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "espanyol.png",
+        "name":  "espanyol.png",
+        "short":  "ESP",
+        "logo":  "/logos/espanyol.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "everton.png",
+        "name":  "everton.png",
+        "short":  "EVE",
+        "logo":  "/logos/everton.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "fiorentina.png",
+        "name":  "fiorentina.png",
+        "short":  "FIO",
+        "logo":  "/logos/fiorentina.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "freiburg.png",
+        "name":  "freiburg.png",
+        "short":  "FRE",
+        "logo":  "/logos/freiburg.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "frosinone.png",
+        "name":  "frosinone.png",
+        "short":  "FRO",
+        "logo":  "/logos/frosinone.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "fulham.png",
+        "name":  "fulham.png",
+        "short":  "FUL",
+        "logo":  "/logos/fulham.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "genoa.png",
+        "name":  "genoa.png",
+        "short":  "GEN",
+        "logo":  "/logos/genoa.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "getafe.png",
+        "name":  "getafe.png",
+        "short":  "GET",
+        "logo":  "/logos/getafe.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "hamburgersv.png",
+        "name":  "hamburgersv.png",
+        "short":  "HAM",
+        "logo":  "/logos/hamburgersv.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "havre.png",
+        "name":  "havre.png",
+        "short":  "HAV",
+        "logo":  "/logos/havre.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "hoffenheim.png",
+        "name":  "hoffenheim.png",
+        "short":  "HOF",
+        "logo":  "/logos/hoffenheim.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "hullcity.png",
+        "name":  "hullcity.png",
+        "short":  "HUL",
+        "logo":  "/logos/hullcity.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "inter.png",
+        "name":  "inter.png",
+        "short":  "INT",
+        "logo":  "/logos/inter.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "ipswich.png",
+        "name":  "ipswich.png",
+        "short":  "IPS",
+        "logo":  "/logos/ipswich.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "juventus.png",
+        "name":  "juventus.png",
+        "short":  "JUV",
+        "logo":  "/logos/juventus.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "koln.png",
+        "name":  "koln.png",
+        "short":  "KOL",
+        "logo":  "/logos/koln.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "lazio.png",
+        "name":  "lazio.png",
+        "short":  "LAZ",
+        "logo":  "/logos/lazio.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "lecce.png",
+        "name":  "lecce.png",
+        "short":  "LEC",
+        "logo":  "/logos/lecce.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "leedsunited.png",
+        "name":  "leedsunited.png",
+        "short":  "LEE",
+        "logo":  "/logos/leedsunited.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "lemans.png",
+        "name":  "lemans.png",
+        "short":  "LEM",
+        "logo":  "/logos/lemans.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "lens.png",
+        "name":  "lens.png",
+        "short":  "LEN",
+        "logo":  "/logos/lens.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "levante.png",
+        "name":  "levante.png",
+        "short":  "LEV",
+        "logo":  "/logos/levante.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "lille.png",
+        "name":  "lille.png",
+        "short":  "LIL",
+        "logo":  "/logos/lille.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "liverpool.png",
+        "name":  "liverpool.png",
+        "short":  "LIV",
+        "logo":  "/logos/liverpool.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "lorient.png",
+        "name":  "lorient.png",
+        "short":  "LOR",
+        "logo":  "/logos/lorient.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "lyon.png",
+        "name":  "lyon.png",
+        "short":  "LYO",
+        "logo":  "/logos/lyon.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "mainz05.png",
+        "name":  "mainz05.png",
+        "short":  "MAI",
+        "logo":  "/logos/mainz05.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "malaga.png",
+        "name":  "malaga.png",
+        "short":  "MAL",
+        "logo":  "/logos/malaga.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "manchestercity.png",
+        "name":  "manchestercity.png",
+        "short":  "MAN",
+        "logo":  "/logos/manchestercity.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "manchesterunited.png",
+        "name":  "manchesterunited.png",
+        "short":  "MAN",
+        "logo":  "/logos/manchesterunited.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "marseille.png",
+        "name":  "marseille.png",
+        "short":  "MAR",
+        "logo":  "/logos/marseille.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "milan.png",
+        "name":  "milan.png",
+        "short":  "MIL",
+        "logo":  "/logos/milan.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "monaco.png",
+        "name":  "monaco.png",
+        "short":  "MON",
+        "logo":  "/logos/monaco.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "monza.png",
+        "name":  "monza.png",
+        "short":  "MON",
+        "logo":  "/logos/monza.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "napoli.png",
+        "name":  "napoli.png",
+        "short":  "NAP",
+        "logo":  "/logos/napoli.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "newcastle.png",
+        "name":  "newcastle.png",
+        "short":  "NEW",
+        "logo":  "/logos/newcastle.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "nice.png",
+        "name":  "nice.png",
+        "short":  "NIC",
+        "logo":  "/logos/nice.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "nottinghamforest.png",
+        "name":  "nottinghamforest.png",
+        "short":  "NOT",
+        "logo":  "/logos/nottinghamforest.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "osasuna.png",
+        "name":  "osasuna.png",
+        "short":  "OSA",
+        "logo":  "/logos/osasuna.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "paderborn.png",
+        "name":  "paderborn.png",
+        "short":  "PAD",
+        "logo":  "/logos/paderborn.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "parisfc.png",
+        "name":  "parisfc.png",
+        "short":  "PAR",
+        "logo":  "/logos/parisfc.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "parma.png",
+        "name":  "parma.png",
+        "short":  "PAR",
+        "logo":  "/logos/parma.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "psg.png",
+        "name":  "PSG.png",
+        "short":  "PSG",
+        "logo":  "/logos/PSG.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "rbleipzig.png",
+        "name":  "rbleipzig.png",
+        "short":  "RBL",
+        "logo":  "/logos/rbleipzig.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "realmadrid.png",
+        "name":  "realmadrid.png",
+        "short":  "REA",
+        "logo":  "/logos/realmadrid.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "rennes.png",
+        "name":  "rennes.png",
+        "short":  "REN",
+        "logo":  "/logos/rennes.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "roma.png",
+        "name":  "roma.png",
+        "short":  "ROM",
+        "logo":  "/logos/roma.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "santander.png",
+        "name":  "santander.png",
+        "short":  "SAN",
+        "logo":  "/logos/santander.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "sassuolo.png",
+        "name":  "sassuolo.png",
+        "short":  "SAS",
+        "logo":  "/logos/sassuolo.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "schalke04.png",
+        "name":  "schalke04.png",
+        "short":  "SCH",
+        "logo":  "/logos/schalke04.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "sevilla.png",
+        "name":  "sevilla.png",
+        "short":  "SEV",
+        "logo":  "/logos/sevilla.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "sociedad.png",
+        "name":  "sociedad.png",
+        "short":  "SOC",
+        "logo":  "/logos/sociedad.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "strasbourg.png",
+        "name":  "strasbourg.png",
+        "short":  "STR",
+        "logo":  "/logos/strasbourg.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "sunderland.png",
+        "name":  "sunderland.png",
+        "short":  "SUN",
+        "logo":  "/logos/sunderland.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "svelversberg.png",
+        "name":  "svelversberg.png",
+        "short":  "SVE",
+        "logo":  "/logos/svelversberg.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "torino.png",
+        "name":  "torino.png",
+        "short":  "TOR",
+        "logo":  "/logos/torino.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "tottenham.png",
+        "name":  "tottenham.png",
+        "short":  "TOT",
+        "logo":  "/logos/tottenham.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "toulouse.png",
+        "name":  "toulouse.png",
+        "short":  "TOU",
+        "logo":  "/logos/toulouse.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "troyes.png",
+        "name":  "troyes.png",
+        "short":  "TRO",
+        "logo":  "/logos/troyes.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "udinese.png",
+        "name":  "udinese.png",
+        "short":  "UDI",
+        "logo":  "/logos/udinese.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "unionberlin.png",
+        "name":  "unionberlin.png",
+        "short":  "UNI",
+        "logo":  "/logos/unionberlin.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "valence.png",
+        "name":  "valence.png",
+        "short":  "VAL",
+        "logo":  "/logos/valence.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "vallecano.png",
+        "name":  "vallecano.png",
+        "short":  "VAL",
+        "logo":  "/logos/vallecano.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "venezia.png",
+        "name":  "venezia.png",
+        "short":  "VEN",
+        "logo":  "/logos/venezia.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "vfbstuttgart.png",
+        "name":  "vfbstuttgart.png",
+        "short":  "VFB",
+        "logo":  "/logos/vfbstuttgart.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "villareal.png",
+        "name":  "villareal.png",
+        "short":  "VIL",
+        "logo":  "/logos/villareal.png.png",
+        "league":  "À classer"
+    },
+    {
+        "id":  "werderbremen.png",
+        "name":  "werderbremen.png",
+        "short":  "WER",
+        "logo":  "/logos/werderbremen.png.png",
+        "league":  "À classer"
+    }
+]

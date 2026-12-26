@@ -343,23 +343,140 @@
       line-height: 1.4;
     }
 
-    textarea#match-input {
-      width: 100%;
-      min-height: 92px;
+    .pd-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       background: #090c11;
-      color: var(--ink);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 10px;
-      font-family: var(--sans);
-      font-size: 12.5px;
-      line-height: 1.45;
-      resize: vertical;
+      padding: 12px;
     }
 
-    textarea#match-input:focus {
+    .pd-field-label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 5px;
+    }
+
+    .pd-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .pd-team-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .pd-team-preview {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .pd-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .pd-monogram {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 10px;
+      color: #0b0e14;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .pd-team-name {
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pd-select, textarea#match-context {
+      width: 100%;
+      background: var(--panel);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 9px;
+      font-family: var(--sans);
+      font-size: 12px;
+    }
+
+    .pd-select:focus, textarea#match-context:focus {
       outline: none;
       border-color: var(--amber);
+    }
+
+    .pd-swap-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--ink);
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1px;
+    }
+
+    .pd-swap-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .pd-details summary {
+      cursor: pointer;
+      font-size: 11.5px;
+      color: var(--muted);
+      user-select: none;
+    }
+
+    textarea#match-context {
+      margin-top: 8px;
+      min-height: 64px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 390px) {
+      .pd-row {
+        grid-template-columns: 1fr;
+      }
+      .pd-swap-btn {
+        margin: 0 auto;
+        transform: rotate(90deg);
+      }
     }
 
     .result-box {
@@ -455,15 +572,47 @@
         <div>
           <div class="foot-title">Analyse Match Foot (LLM)</div>
           <p class="foot-sub">
-            Colle les équipes, la forme récente, l'enjeu ou les cotes. Le modèle résume la tendance et les risques sans inventer de stats.
+            Sélectionne les deux équipes. Le modèle produit une estimation structurée (score, probabilités 1/N/2, stats indicatives et point de vigilance).
           </p>
         </div>
 
-        <textarea id="match-input" placeholder="Ex : Équipe A vs Équipe B — Forme : V-V-N-D / N-D-V-D — Cote V1 : 1.75 — Match à domicile..."></textarea>
+        <div class="pd-selector" id="pd-foot-selector">
+          <div>
+            <label class="pd-field-label" for="pd-league">Championnat / Filtre</label>
+            <select id="pd-league" class="pd-select">
+              <option value="ALL">Toutes les équipes</option>
+            </select>
+          </div>
+
+          <div class="pd-row">
+            <div class="pd-team-box">
+              <label class="pd-field-label" for="pd-home">Domicile</label>
+              <div class="pd-team-preview" id="pd-home-preview">
+                <span class="pd-team-name result-muted">Chargement...</span>
+              </div>
+              <select id="pd-home" class="pd-select"></select>
+            </div>
+
+            <button type="button" id="pd-swap" class="pd-swap-btn" title="Inverser Domicile / Extérieur">⇄</button>
+
+            <div class="pd-team-box">
+              <label class="pd-field-label" for="pd-away">Extérieur</label>
+              <div class="pd-team-preview" id="pd-away-preview">
+                <span class="pd-team-name result-muted">Chargement...</span>
+              </div>
+              <select id="pd-away" class="pd-select"></select>
+            </div>
+          </div>
+
+          <details class="pd-details">
+            <summary>+ Ajouter un contexte (forme, cotes, absences...)</summary>
+            <textarea id="match-context" placeholder="Ex : Forme V-V-N-D vs D-N-V-D — Cote V1 : 1.95 / N : 3.40 / V2 : 3.80"></textarea>
+          </details>
+        </div>
 
         <button class="btn-amber" id="btn-analyze-foot" type="button">ANALYSER LE MATCH</button>
 
-        <div class="result-box result-muted" id="foot-result">La lecture du match, l'angle cohérent et le risque principal apparaîtront ici.</div>
+        <div class="result-box result-muted" id="foot-result">La lecture du match, le score estimé, les probabilités et le risque principal apparaîtront ici.</div>
       </div>
     </section>
   </main>
@@ -673,12 +822,143 @@
         requestAnimationFrame(loop);
       });
 
-      // --- ANALYSE FOOT (LLM) ---
-      const matchInput = document.getElementById('match-input');
+      // --- SÉLECTEUR D'ÉQUIPES FOOT ---
+      let allTeams = [];
+      const leagueEl = document.getElementById('pd-league');
+      const homeEl = document.getElementById('pd-home');
+      const awayEl = document.getElementById('pd-away');
+      const homePreview = document.getElementById('pd-home-preview');
+      const awayPreview = document.getElementById('pd-away-preview');
+      const swapBtn = document.getElementById('pd-swap');
+      const contextEl = document.getElementById('match-context');
       const btnAnalyzeFoot = document.getElementById('btn-analyze-foot');
       const footResult = document.getElementById('foot-result');
 
-     const buildFootPrompt = (rawText) => `
+      const formatName = (str) =>
+        (str || '')
+          .replace(/\.(png|jpe?g|webp|svg)$/i, '')
+          .replace(/[-_]+/g, ' ')
+          .replace(/\b\w/g, (c) => c.toUpperCase())
+          .trim();
+
+      function renderPreview(container, team) {
+        container.innerHTML = '';
+        if (!team) {
+          const empty = document.createElement('span');
+          empty.className = 'pd-team-name result-muted';
+          empty.textContent = 'Aucune équipe';
+          container.appendChild(empty);
+          return;
+        }
+
+        const label = formatName(team.name || team.id);
+        const short = (team.short || label.slice(0, 3)).toUpperCase();
+
+        const img = document.createElement('img');
+        img.className = 'pd-logo';
+        img.src = team.logo;
+        img.alt = label;
+
+        img.onerror = () => {
+          const badge = document.createElement('span');
+          badge.className = 'pd-monogram';
+          badge.textContent = short;
+          img.replaceWith(badge);
+        };
+
+        const name = document.createElement('span');
+        name.className = 'pd-team-name';
+        name.textContent = label;
+
+        container.append(img, name);
+      }
+
+      function populateTeams() {
+        const selectedLeague = leagueEl.value;
+        const filtered = selectedLeague === 'ALL'
+          ? allTeams
+          : allTeams.filter((t) => (t.league || 'Autres') === selectedLeague);
+
+        const fill = (select) => {
+          select.innerHTML = '';
+          filtered.forEach((team) => {
+            const opt = document.createElement('option');
+            opt.value = team.id;
+            opt.textContent = formatName(team.name || team.id);
+            select.appendChild(opt);
+          });
+        };
+
+        fill(homeEl);
+        fill(awayEl);
+        if (filtered.length > 1) awayEl.selectedIndex = 1;
+
+        updatePreviews();
+      }
+
+      function updatePreviews() {
+        const homeTeam = allTeams.find((t) => t.id === homeEl.value);
+        const awayTeam = allTeams.find((t) => t.id === awayEl.value);
+        renderPreview(homePreview, homeTeam);
+        renderPreview(awayPreview, awayTeam);
+      }
+
+      function getSelectedMatchText() {
+        const homeTeam = allTeams.find((t) => t.id === homeEl.value);
+        const awayTeam = allTeams.find((t) => t.id === awayEl.value);
+        const home = formatName(homeTeam ? (homeTeam.name || homeTeam.id) : homeEl.value);
+        const away = formatName(awayTeam ? (awayTeam.name || awayTeam.id) : awayEl.value);
+        const league = leagueEl.value !== 'ALL' ? ` [${leagueEl.value}]` : '';
+        const ctxText = contextEl.value.trim();
+        return `${home} vs ${away}${league}${ctxText ? `. Contexte : ${ctxText}` : ''}`;
+      }
+
+      window.getPredictorSelectedTeams = () => ({
+        home: allTeams.find((t) => t.id === homeEl.value) || null,
+        away: allTeams.find((t) => t.id === awayEl.value) || null
+      });
+
+      leagueEl.addEventListener('change', populateTeams);
+      homeEl.addEventListener('change', updatePreviews);
+      awayEl.addEventListener('change', updatePreviews);
+
+      swapBtn.addEventListener('click', () => {
+        const tmp = homeEl.value;
+        homeEl.value = awayEl.value;
+        awayEl.value = tmp;
+        updatePreviews();
+      });
+
+      fetch('/data/teams.json')
+        .then((res) => {
+          if (!res.ok) throw new Error('teams.json introuvable');
+          return res.json();
+        })
+        .then((data) => {
+          allTeams = Array.isArray(data)
+            ? data
+            : (data.leagues || []).flatMap((l) =>
+                (l.teams || []).map((t) => ({ ...t, league: l.name || l.id }))
+              );
+
+          const leagues = [...new Set(allTeams.map((t) => t.league || 'Autres'))].sort();
+          leagues.forEach((lg) => {
+            const opt = document.createElement('option');
+            opt.value = lg;
+            opt.textContent = lg;
+            leagueEl.appendChild(opt);
+          });
+
+          populateTeams();
+        })
+        .catch((err) => {
+          console.error('Erreur chargement teams.json:', err);
+          homePreview.innerHTML = '<span class="pd-team-name result-muted">Erreur teams.json</span>';
+          awayPreview.innerHTML = '<span class="pd-team-name result-muted">Erreur teams.json</span>';
+        });
+
+      // --- ANALYSE FOOT (LLM) ---
+      const buildFootPrompt = (rawText) => `
 Tu es un analyste football pragmatique. L'utilisateur a renseigné les informations suivantes : "${rawText}".
 Règles strictes :
 - Si deux équipes sont séparées par "vs" sans précision, indique que tu supposes que la première joue à domicile.
@@ -712,13 +992,18 @@ Réponds en français, de façon concise et structurée, avec exactement ces blo
       }
 
       btnAnalyzeFoot.addEventListener('click', async () => {
-        const text = matchInput.value.trim();
-        if (!text) {
+        if (!homeEl.value || !awayEl.value) {
           footResult.className = 'result-box result-muted';
-          footResult.textContent = 'Écris ou colle d’abord les informations du match.';
+          footResult.textContent = 'Sélectionne d’abord deux équipes (vérifie que /data/teams.json est bien chargé).';
+          return;
+        }
+        if (homeEl.value === awayEl.value) {
+          footResult.className = 'result-box result-muted';
+          footResult.textContent = 'Choisis deux équipes différentes.';
           return;
         }
 
+        const text = getSelectedMatchText();
         btnAnalyzeFoot.disabled = true;
         footResult.className = 'result-box result-muted';
         footResult.textContent = 'Préparation de l’analyse...';
