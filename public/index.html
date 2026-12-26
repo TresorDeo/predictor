@@ -958,23 +958,24 @@
         });
 
       // --- ANALYSE FOOT (LLM) ---
-      const buildFootPrompt = (rawText) => `
-Tu es un analyste football pragmatique. L'utilisateur a renseigné les informations suivantes : "${rawText}".
-Règles strictes :
-- Si deux équipes sont séparées par "vs" sans précision, indique que tu supposes que la première joue à domicile.
-- N'invente jamais de faits réels non fournis (classements officiels, blessures confirmées, compositions exactes, résultats passés réels).
-- Les scores et statistiques ci-dessous doivent être explicitement présentés comme des estimations / projections indicatives déduites des informations fournies (et des probabilités cohérentes dont la somme vaut 100 %), jamais comme des données officielles.
-
-Réponds en français, de façon concise et structurée, avec exactement ces blocs :
-- Pronostic / Tendance :
-- Score probable (estimation) :
-- Probabilités estimées (1 / N / 2, total 100 %) :
-- Stats probables (fourchettes estimées : xG indicatif, tirs cadrés, possession, BTTS / Over 2.5) :
-- Scénario probable :
-- Point de vigilance :
-- Confiance (Faible / Moyenne / Élevée) :
+    const buildFootPrompt = (rawText, detailed = false) => `
+Analyste foot pragmatique. Match : "${rawText}".
+Règles : pas de faits non fournis (pas de classement/blessures/compos inventés). Estimations uniquement (1/N/2 = 100%). Pas de phrase d'intro ni de note de bas de page.
+${detailed ? `
+Format DÉTAILLÉ (court et structuré) :
+- Angle : [1 phrase]
+- Score est. : [X-Y] | 1/N/2 : [a% / b% / c%] | Confiance : [Faible/Moyenne/Élevée]
+- Stats est. : xG [a-b / c-d] · Tirs cadrés [a-b / c-d] · Poss. [a-b% / c-d%] · BTTS/O2.5 [Oui/Non]
+- Scénario : [1-2 phrases max]
+- Risque : [1 phrase max]
+`.trim() : `
+Format FLASH (ultra-court, max 65 mots) :
+- Angle : [<= 10 mots]
+- Score est. : [X-Y] | 1/N/2 : [a% / b% / c%]
+- Stats est. : xG [a-b / c-d] · BTTS [Oui/Non] · O2.5 [Oui/Non]
+- Risque : [<= 8 mots] · Confiance : [Faible/Moyenne/Élevée]
+`.trim()}
 `.trim();
-
       async function requestFootAnalysis(prompt) {
         const res = await fetch('/api/foot-analyze', {
           method: 'POST',
