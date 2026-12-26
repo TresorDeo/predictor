@@ -479,18 +479,114 @@
       }
     }
 
+    /* --- FICHE ANALYSE FOOT --- */
     .result-box {
       background: #090c11;
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 12px;
       font-size: 12.5px;
-      line-height: 1.55;
+      line-height: 1.5;
       color: var(--ink);
-      white-space: pre-wrap;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
 
     .result-muted {
+      color: var(--muted);
+      white-space: pre-wrap;
+    }
+
+    .foot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .foot-score {
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .foot-conf {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--green);
+    }
+    .foot-conf.mid { background: var(--amber-soft); color: var(--amber); }
+    .foot-conf.low { background: rgba(239, 68, 68, 0.14); color: var(--red); }
+
+    .foot-angle {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .foot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .foot-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .foot-pill strong {
+      color: var(--ink);
+    }
+
+    .foot-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .foot-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .foot-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-more {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--amber);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-more:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .foot-raw {
+      white-space: pre-wrap;
+      font-size: 12px;
       color: var(--muted);
     }
   </style>
@@ -572,7 +668,7 @@
         <div>
           <div class="foot-title">Analyse Match Foot (LLM)</div>
           <p class="foot-sub">
-            Sélectionne les deux équipes. Le modèle produit une estimation structurée (score, probabilités 1/N/2, stats indicatives et point de vigilance).
+            Sélectionne les deux équipes. Fiche flash par défaut, bouton Plus pour le détail.
           </p>
         </div>
 
@@ -612,7 +708,7 @@
 
         <button class="btn-amber" id="btn-analyze-foot" type="button">ANALYSER LE MATCH</button>
 
-        <div class="result-box result-muted" id="foot-result">La lecture du match, le score estimé, les probabilités et le risque principal apparaîtront ici.</div>
+        <div class="result-box result-muted" id="foot-result">La fiche du match apparaîtra ici.</div>
       </div>
     </section>
   </main>
@@ -958,24 +1054,121 @@
         });
 
       // --- ANALYSE FOOT (LLM) ---
-    const buildFootPrompt = (rawText, detailed = false) => `
+      let lastMatchKey = '';
+      let lastMatchText = '';
+      let isDetailedView = false;
+      const footCache = new Map();
+
+      const buildFootPrompt = (rawText, detailed = false) => `
 Analyste foot pragmatique. Match : "${rawText}".
-Règles : pas de faits non fournis (pas de classement/blessures/compos inventés). Estimations uniquement (1/N/2 = 100%). Pas de phrase d'intro ni de note de bas de page.
+Règles strictes : pas de faits non fournis (pas de classement, blessures ou compos inventés). Estimations uniquement (1/N/2 = 100%). ZERO crochet [ ou ]. ZERO markdown (**). Pas d'intro ni de conclusion.
 ${detailed ? `
-Format DÉTAILLÉ (court et structuré) :
-- Angle : [1 phrase]
-- Score est. : [X-Y] | 1/N/2 : [a% / b% / c%] | Confiance : [Faible/Moyenne/Élevée]
-- Stats est. : xG [a-b / c-d] · Tirs cadrés [a-b / c-d] · Poss. [a-b% / c-d%] · BTTS/O2.5 [Oui/Non]
-- Scénario : [1-2 phrases max]
-- Risque : [1 phrase max]
+ANGLE: 1 phrase courte
+SCORE: X-Y
+PROBS: 1 XX% | N YY% | 2 ZZ%
+CONF: Faible | Moyenne | Élevée
+XG: dom-ext
+TIRS_CADRES: dom-ext
+POSS: dom%-ext%
+BTTS: Oui | Non
+O25: Oui | Non
+SCENARIO: 1-2 phrases courtes
+RISQUE: 1 phrase courte
 `.trim() : `
-Format FLASH (ultra-court, max 65 mots) :
-- Angle : [<= 10 mots]
-- Score est. : [X-Y] | 1/N/2 : [a% / b% / c%]
-- Stats est. : xG [a-b / c-d] · BTTS [Oui/Non] · O2.5 [Oui/Non]
-- Risque : [<= 8 mots] · Confiance : [Faible/Moyenne/Élevée]
+ANGLE: 8-12 mots max
+SCORE: X-Y
+PROBS: 1 XX% | N YY% | 2 ZZ%
+CONF: Faible | Moyenne | Élevée
+XG: dom-ext
+BTTS: Oui | Non
+O25: Oui | Non
+RISQUE: 6-10 mots max
 `.trim()}
 `.trim();
+
+      function parseFootCard(raw) {
+        const clean = String(raw || '')
+          .replace(/\*\*/g, '')
+          .replace(/[\[\]]/g, '')
+          .trim();
+        const pick = (key) => {
+          const m = clean.match(new RegExp(`^${key}\\s*:\\s*(.+)$`, 'mi'));
+          return m ? m[1].trim() : '';
+        };
+        return {
+          angle: pick('ANGLE'),
+          score: pick('SCORE'),
+          probs: pick('PROBS'),
+          conf: pick('CONF'),
+          xg: pick('XG'),
+          shots: pick('TIRS_CADRES'),
+          poss: pick('POSS'),
+          btts: pick('BTTS'),
+          o25: pick('O25'),
+          scenario: pick('SCENARIO'),
+          risque: pick('RISQUE'),
+          raw: clean
+        };
+      }
+
+      const escapeHtml = (s) =>
+        String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+
+      function renderFootCard(raw, detailed, loadingMore = false) {
+        const card = parseFootCard(raw);
+        const confLower = card.conf.toLowerCase();
+        const confClass = confLower.includes('faible')
+          ? 'low'
+          : confLower.includes('moyen')
+            ? 'mid'
+            : '';
+
+        const hasStructured = Boolean(card.score || card.angle || card.probs);
+        footResult.className = 'result-box';
+
+        if (!hasStructured) {
+          footResult.innerHTML = `<div class="foot-raw">${escapeHtml(card.raw)}</div>`;
+          return;
+        }
+
+        const pills = [
+          card.probs && `<span class="foot-pill">1/N/2 <strong>${escapeHtml(card.probs)}</strong></span>`,
+          card.xg && `<span class="foot-pill">xG <strong>${escapeHtml(card.xg)}</strong></span>`,
+          card.btts && `<span class="foot-pill">BTTS <strong>${escapeHtml(card.btts)}</strong></span>`,
+          card.o25 && `<span class="foot-pill">O2.5 <strong>${escapeHtml(card.o25)}</strong></span>`,
+          detailed && card.shots && `<span class="foot-pill">Cadrés <strong>${escapeHtml(card.shots)}</strong></span>`,
+          detailed && card.poss && `<span class="foot-pill">Poss <strong>${escapeHtml(card.poss)}</strong></span>`
+        ].filter(Boolean).join('');
+
+        const metaLines = [
+          detailed && card.scenario && `<div><strong>Scénario :</strong> ${escapeHtml(card.scenario)}</div>`,
+          card.risque && `<div><strong>Risque :</strong> ${escapeHtml(card.risque)}</div>`
+        ].filter(Boolean).join('');
+
+        footResult.innerHTML = `
+          <div class="foot-head">
+            <span class="foot-score">${escapeHtml(card.score || 'Estimation')}</span>
+            ${card.conf ? `<span class="foot-conf ${confClass}">${escapeHtml(card.conf)}</span>` : ''}
+          </div>
+          ${card.angle ? `<div class="foot-angle">${escapeHtml(card.angle)}</div>` : ''}
+          ${pills ? `<div class="foot-pills">${pills}</div>` : ''}
+          ${metaLines ? `<div class="foot-meta">${metaLines}</div>` : ''}
+          <div class="foot-actions">
+            <button type="button" class="btn-more" id="btn-toggle-detail" ${loadingMore ? 'disabled' : ''}>
+              ${loadingMore ? 'CHARGEMENT...' : detailed ? 'RÉDUIRE' : 'VOIR PLUS'}
+            </button>
+          </div>
+        `;
+
+        const toggleBtn = document.getElementById('btn-toggle-detail');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', handleToggleDetail);
+        }
+      }
+
       async function requestFootAnalysis(prompt) {
         const res = await fetch('/api/foot-analyze', {
           method: 'POST',
@@ -992,6 +1185,33 @@ Format FLASH (ultra-court, max 65 mots) :
         return data.text;
       }
 
+      async function handleToggleDetail() {
+        if (!lastMatchText) return;
+        const nextDetailed = !isDetailedView;
+        const cacheKey = `${lastMatchKey}|${nextDetailed ? 'full' : 'flash'}`;
+
+        if (footCache.has(cacheKey)) {
+          isDetailedView = nextDetailed;
+          renderFootCard(footCache.get(cacheKey), isDetailedView, false);
+          return;
+        }
+
+        renderFootCard(footCache.get(`${lastMatchKey}|flash`) || '', isDetailedView, true);
+        btnAnalyzeFoot.disabled = true;
+
+        try {
+          const answer = await requestFootAnalysis(buildFootPrompt(lastMatchText, nextDetailed));
+          footCache.set(cacheKey, answer);
+          isDetailedView = nextDetailed;
+          renderFootCard(answer, isDetailedView, false);
+        } catch (err) {
+          footResult.className = 'result-box';
+          footResult.textContent = `Erreur : ${err.message}`;
+        } finally {
+          btnAnalyzeFoot.disabled = false;
+        }
+      }
+
       btnAnalyzeFoot.addEventListener('click', async () => {
         if (!homeEl.value || !awayEl.value) {
           footResult.className = 'result-box result-muted';
@@ -1004,17 +1224,24 @@ Format FLASH (ultra-court, max 65 mots) :
           return;
         }
 
-        const text = getSelectedMatchText();
+        lastMatchText = getSelectedMatchText();
+        lastMatchKey = `${homeEl.value}__${awayEl.value}__${contextEl.value.trim()}`;
+        isDetailedView = false;
+
+        const cacheKey = `${lastMatchKey}|flash`;
+        if (footCache.has(cacheKey)) {
+          renderFootCard(footCache.get(cacheKey), false, false);
+          return;
+        }
+
         btnAnalyzeFoot.disabled = true;
         footResult.className = 'result-box result-muted';
         footResult.textContent = 'Préparation de l’analyse...';
 
-        const prompt = buildFootPrompt(text);
-
         try {
-          const answer = await requestFootAnalysis(prompt);
-          footResult.className = 'result-box';
-          footResult.textContent = answer;
+          const answer = await requestFootAnalysis(buildFootPrompt(lastMatchText, false));
+          footCache.set(cacheKey, answer);
+          renderFootCard(answer, false, false);
         } catch (err) {
           footResult.className = 'result-box';
           footResult.textContent = `Erreur : ${err.message}`;
